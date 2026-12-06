@@ -1,0 +1,56 @@
+{'chunks': 1001, 'chars': 847268, 'embed_seconds': 12.5, 'embed_tokens': 234689}
+q01 single_fact     WRONG 
+q02 single_fact     WRONG 
+q03 single_fact     WRONG 
+q04 single_fact     WRONG 
+q05 single_fact     WRONG 
+q06 single_fact     WRONG 
+q07 single_fact     WRONG 
+q08 buried          WRONG 
+q09 buried          WRONG 
+q10 buried          WRONG 
+q11 similar_wording RIGHT 
+q12 similar_wording WRONG 
+q13 similar_wording WRONG 
+q14 multi_part      WRONG 
+q15 multi_part      WRONG 
+
+05-nocontext: 1/15 right, 14 wrong or made up, 0 I don't know, 0 API errors
+per question: 33 input tokens, 3,356 output tokens, 29.4 s
+1001 chunks, size 1000, overlap 200, top 8
+q01 single_fact     RIGHT   passage 1/1
+q02 single_fact     RIGHT   passage 1/1
+q03 single_fact     RIGHT   passage 1/1
+q04 single_fact     RIGHT   passage 1/1
+q05 single_fact     RIGHT   passage 1/1
+q06 single_fact     RIGHT   passage 1/1
+q07 single_fact     RIGHT   passage 1/1
+q08 buried          RIGHT   passage 1/1
+q09 buried          RIGHT   passage 1/1
+q10 buried          RIGHT   passage 1/1
+q11 similar_wording RIGHT   passage 1/1
+q12 similar_wording RIGHT   passage 1/1
+q13 similar_wording RIGHT   passage 1/1
+q14 multi_part      RIGHT   passage 0/2
+q15 multi_part      RIGHT   passage 2/2
+
+05-rag-best: 15/15 right, 0 wrong or made up, 0 I don't know, 0 API errors
+per question: 1,952 input tokens, 262 output tokens, 4.0 s
+q01 single_fact     RIGHT 
+q02 single_fact     RIGHT 
+q03 single_fact     RIGHT 
+q04 single_fact     RIGHT 
+q05 single_fact     RIGHT 
+q06 single_fact     RIGHT 
+q07 single_fact     RIGHT 
+q08 buried          RIGHT 
+q09 buried          RIGHT 
+q10 buried          RIGHT 
+q11 similar_wording RIGHT 
+q12 similar_wording RIGHT 
+q13 similar_wording RIGHT 
+q14 multi_part      RIGHT 
+q15 multi_part      RIGHT 
+
+05-fulldoc: 15/15 right, 0 wrong or made up, 0 I don't know, 0 API errors
+per question: 193,771 input tokens, 302 output tokens, 8.5 s

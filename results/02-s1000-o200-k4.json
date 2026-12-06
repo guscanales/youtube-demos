@@ -1,0 +1,130 @@
+{
+ "label": "02-s1000-o200-k4",
+ "mode": "rag",
+ "size": 1000,
+ "overlap": 200,
+ "top_k": 4,
+ "prompt": "Answer the question using this documentation.\n\n{context}\n\nQuestion: {question}",
+ "rows": [
+  {
+   "id": "q01",
+   "type": "single_fact",
+   "grade": "RIGHT",
+   "retrieved": 1,
+   "needed": 1,
+   "answer": "Based on the documentation, you can open the hotkeys menu using the shortcut **`Ctrl/Cmd-Shift-h`**."
+  },
+  {
+   "id": "q02",
+   "type": "single_fact",
+   "grade": "RIGHT",
+   "retrieved": 1,
+   "needed": 1,
+   "answer": "To turn off marimo's built-in (default) code snippets, set `include_default_snippets = false` under the `[snippets]` section in your `marimo.toml` file:\n\n```toml\n[snippets]\ninclude_default_snippets = false\n```"
+  },
+  {
+   "id": "q03",
+   "type": "single_fact",
+   "grade": "RIGHT",
+   "retrieved": 1,
+   "needed": 1,
+   "answer": "Based on the documentation, the flag that stops the export at the first failure is:\n\n`--no-continue-on-error`"
+  },
+  {
+   "id": "q04",
+   "type": "single_fact",
+   "grade": "RIGHT",
+   "retrieved": 1,
+   "needed": 1,
+   "answer": "Based on the documentation, the environment variable used to enable partitioned session cookies is:\n\n`MARIMO_SERVER_SESSION_COOKIE_PARTITIONED` (set to `true`)"
+  },
+  {
+   "id": "q05",
+   "type": "single_fact",
+   "grade": "RIGHT",
+   "retrieved": 1,
+   "needed": 1,
+   "answer": "Based on the documentation, WASM notebooks have a memory limit of **2GB** (which may be increased in the future)."
+  },
+  {
+   "id": "q06",
+   "type": "single_fact",
+   "grade": "RIGHT",
+   "retrieved": 1,
+   "needed": 1,
+   "answer": "Based on the documentation, the lint rule is **MW002** (`unsafe-system-call`)."
+  },
+  {
+   "id": "q07",
+   "type": "single_fact",
+   "grade": "RIGHT",
+   "retrieved": 1,
+   "needed": 1,
+   "answer": "To disable rasterized PNG fallback capture when exporting a notebook to PDF, use the `--no-rasterize-outputs` flag in your export command:\n\n```bash\nmarimo export pdf --no-rasterize-outputs notebook.py -o notebook.pdf\n```"
+  },
+  {
+   "id": "q08",
+   "type": "buried",
+   "grade": "RIGHT",
+   "retrieved": 1,
+   "needed": 1,
+   "answer": "Based on the provided documentation, `MARIMO_CACHE_SIGNING_PUBLIC_KEY` should contain the **key itself** (not a path/filename) in **Privacy-Enhanced Mail (PEM) form**."
+  },
+  {
+   "id": "q09",
+   "type": "buried",
+   "grade": "RIGHT",
+   "retrieved": 1,
+   "needed": 1,
+   "answer": "Based on the documentation, you can disable the SQL linter by setting the `sql_linter` configuration to `false` in your `pyproject.toml` file:\n\n```toml\nsql_linter = false\n```"
+  },
+  {
+   "id": "q10",
+   "type": "buried",
+   "grade": "RIGHT",
+   "retrieved": 1,
+   "needed": 1,
+   "answer": "Based on the provided documentation, marimo sends the **`x-opencode-session`** header to OpenCode Go as a stable session identifier (derived from the conversation ID, with a notebook-session fallback)."
+  },
+  {
+   "id": "q11",
+   "type": "similar_wording",
+   "grade": "RIGHT",
+   "retrieved": 1,
+   "needed": 1,
+   "answer": "To exclude code from the notebook view, append:\n\n`&include-code=false`"
+  },
+  {
+   "id": "q12",
+   "type": "similar_wording",
+   "grade": "RIGHT",
+   "retrieved": 1,
+   "needed": 1,
+   "answer": "Based on the documentation, the lint rule is **MW003** (`incompatible-package`). \n\nIt reads the notebook's PEP 723 dependencies, walks their transitive dependency tree, and checks PyPI and `pyodide-lock.json` to verify that compatible wheels (such as `py3-none-any`, `emscripten`, or `wasm32`) are available for WASM/Pyodide."
+  },
+  {
+   "id": "q13",
+   "type": "similar_wording",
+   "grade": "RIGHT",
+   "retrieved": 1,
+   "needed": 1,
+   "answer": "Based on the documentation, the default value of `--scale` when exporting an OpenGraph thumbnail is **2**."
+  },
+  {
+   "id": "q14",
+   "type": "multi_part",
+   "grade": "RIGHT",
+   "retrieved": 0,
+   "needed": 2,
+   "answer": "Based on the documentation, you need to:\n\n1. **Runtime Configuration:** Enable `cache_cells = true` under `[tool.marimo.runtime]` (e.g., in `pyproject.toml`):\n   ```toml\n   [tool.marimo.runtime]\n   cache_cells = true\n   ```\n\n2. **Export Flag:** Pass the `--execute` flag when running the export command:\n   ```bash\n   marimo export html-wasm notebook.py -o output_dir --execute\n   ```"
+  },
+  {
+   "id": "q15",
+   "type": "multi_part",
+   "grade": "IDK",
+   "retrieved": 1,
+   "needed": 2,
+   "answer": "Based on the provided documentation:\n\n* **Setting to run affected cells automatically on save:**  \n  In your `pyproject.toml`, set `watcher_on_save = \"autorun\"` under `[tool.marimo.runtime]`:\n  ```toml\n  [tool.marimo.runtime]\n  watcher_on_save = \"autorun\"\n  ```\n\n* **Package to improve file watching:**  \n  The provided documentation does not mention or specify a package for improving file watching."
+  }
+ ]
+}
