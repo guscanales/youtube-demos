@@ -22,7 +22,7 @@ jobs:
       - uses: trufflesecurity/trufflehog@4ef51f69ca6347aaa76a5e64a87eac9c0c909f71 # v3.100.1
         with:
           path: .
-          version: v3.100.1
+          version: 3.100.1 # ghcr image tags have no leading v
           # Fake fixture cannot verify. Include unverified matches; no network verification.
           extra_args: --no-verification --results=verified,unknown,unverified --include-paths=trust-your-code/.trufflehog-include --exclude-paths=trust-your-code/.trufflehog-exclude
   semgrep:

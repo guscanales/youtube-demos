@@ -2,9 +2,6 @@ name: TYC · Dependency Review
 on:
   pull_request:
     paths: ['trust-your-code/**']
-  push:
-    branches: [main]
-    paths: ['trust-your-code/**']
 permissions:
   contents: read
 jobs:

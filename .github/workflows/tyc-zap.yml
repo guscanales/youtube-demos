@@ -37,4 +37,5 @@ jobs:
         with:
           target: http://127.0.0.1:8080/health
           fail_action: true
+          rules_file_name: trust-your-code/.zap/rules.tsv
           allow_issue_writing: false

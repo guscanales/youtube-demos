@@ -11,6 +11,7 @@ const server = http.createServer((req, res) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Content-Security-Policy', "default-src 'none'; frame-ancestors 'none'");
   res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('Cross-Origin-Resource-Policy', 'same-origin');
   const url = new URL(req.url, 'http://localhost');
   if (url.pathname === '/health') { res.end('{"ok":true}'); return; }
   const supplied = Buffer.from(req.headers.authorization || '');
