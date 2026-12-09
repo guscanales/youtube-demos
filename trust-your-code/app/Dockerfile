@@ -1,4 +1,4 @@
-FROM node:24-alpine
+FROM node:25-alpine
 WORKDIR /app
 COPY --chown=node:node package.json server.js ./
 ENV NODE_ENV=production HOST=0.0.0.0
