@@ -1,0 +1,27 @@
+# Requires a paid 42Crunch Platform token (or trial). Disabled by default.
+# Free path: open app/openapi.yaml in the 42Crunch VS Code extension or web audit.
+name: TYC · Optional 42Crunch
+on:
+  pull_request:
+    paths: ['trust-your-code/**']
+  push:
+    branches: [main]
+    paths: ['trust-your-code/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  api-audit:
+    name: TYC · api-audit
+    if: vars.CRUNCH_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: 42Crunch/api-security-audit-action@c675c3d41a7932c89d166717572e5c243afaa54d # v4
+        with:
+          root-directory: trust-your-code/app
+          api-token: ${{ secrets.FX_API_TOKEN }}
+          min-score: 75
+          upload-to-code-scanning: false

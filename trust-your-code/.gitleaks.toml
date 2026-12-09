@@ -1,0 +1,5 @@
+[extend]
+useDefault = true
+[allowlist]
+description = "Patch is an inert teaching fixture; scan the applied files instead"
+paths = ['''^pr/''', '''^results/''', '''^\.tools/''', '''^RESEARCH\.md$''']

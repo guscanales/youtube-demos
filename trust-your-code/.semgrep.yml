@@ -1,0 +1,15 @@
+rules:
+  - id: node-sqlite-concatenated-query
+    languages: [javascript]
+    severity: ERROR
+    message: Bind query parameters; concatenating input into SQLite queries allows SQL injection.
+    patterns:
+      - pattern-either:
+          - pattern: $DB.prepare($A + $B)
+          - pattern: $DB.exec($A + $B)
+    metadata:
+      category: security
+      cwe: ['CWE-89: SQL Injection']
+      confidence: MEDIUM
+# A transparent demo rule for node:sqlite, whose sink support varies by ruleset.
+# Also run p/security-audit in production, review findings, and pin the reviewed rules.

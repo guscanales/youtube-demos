@@ -1,0 +1,44 @@
+openapi: 3.0.3
+info:
+  title: Demo Notes API
+  version: 1.0.0
+  description: In-memory recording fixture. Never deploy the bad PR.
+servers:
+  - url: https://notes.example.invalid
+security:
+  - bearerAuth: []
+paths:
+  /notes:
+    get:
+      operationId: searchNotes
+      parameters:
+        - in: query
+          name: q
+          schema:
+            type: string
+            maxLength: 100
+            pattern: '^[a-zA-Z0-9 ._-]*$'
+      responses:
+        '200':
+          description: Matching notes
+          content:
+            application/json:
+              schema:
+                type: array
+                maxItems: 100
+                items:
+                  type: object
+                  additionalProperties: false
+                  required: [id, title]
+                  properties:
+                    id: {type: integer, minimum: 1, maximum: 2147483647}
+                    title: {type: string, maxLength: 200, pattern: '^[a-zA-Z0-9 ._-]*$'}
+        '401':
+          description: Unauthorized
+        '400':
+          description: Invalid query
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer

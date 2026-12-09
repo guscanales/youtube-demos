@@ -1,0 +1,67 @@
+name: TYC · Security
+on:
+  pull_request:
+    paths: ['trust-your-code/**']
+  push:
+    branches: [main]
+    paths: ['trust-your-code/**']
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: trust-your-code
+jobs:
+  secrets:
+    name: TYC · secrets
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: trufflesecurity/trufflehog@4ef51f69ca6347aaa76a5e64a87eac9c0c909f71 # v3.100.1
+        with:
+          path: .
+          version: v3.100.1
+          # Fake fixture cannot verify. Include unverified matches; no network verification.
+          extra_args: --no-verification --results=verified,unknown,unverified --include-paths=trust-your-code/.trufflehog-include --exclude-paths=trust-your-code/.trufflehog-exclude
+  semgrep:
+    name: TYC · semgrep
+    runs-on: ubuntu-latest
+    container: semgrep/semgrep:1.188.0
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - run: semgrep scan --config .semgrep.yml --metrics=off --error app
+  trivy:
+    name: TYC · trivy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: trust-your-code/app
+          scanners: vuln,secret
+          exit-code: '1'
+      - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: config
+          scan-ref: trust-your-code/app
+          exit-code: '1'
+  checkov:
+    name: TYC · checkov
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: bridgecrewio/checkov-action@fbad74212186c2f7e34d7c9ca11520926da12d14 # v12.3150.0
+        with:
+          directory: trust-your-code
+          framework: terraform,dockerfile,github_actions,openapi
+          skip_path: trust-your-code/.tools/,trust-your-code/results/,trust-your-code/pr/,trust-your-code/.github/workflows-private/
+          soft_fail: false

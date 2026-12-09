@@ -1,0 +1,164 @@
+# Paths are relative to trust-your-code/. From the monorepo root:
+# git apply --directory=trust-your-code trust-your-code/pr/planted-bugs.patch
+# The nested preview workflow is inert on GitHub and remains in Checkov scope.
+--- a/app/server.js
++++ b/app/server.js
+@@ -24,7 +24,8 @@
+   const q = url.searchParams.get('q') || '';
+   if (q.length > 100) { res.writeHead(400); res.end('{"error":"query too long"}'); return; }
+   try {
+-    const notes = db.prepare('SELECT id, title FROM notes WHERE title LIKE ?').all('%' + q + '%');
++    // PLANTED 1: SQL injection. In-memory demo data only, no persistent database.
++    const notes = db.prepare("SELECT id, title FROM notes WHERE title LIKE '%" + q + "%'").all();
+     res.end(JSON.stringify(notes));
+   } catch {
+     res.writeHead(400); res.end('{"error":"invalid query"}');
+--- /dev/null
++++ b/app/demo-credentials.env
+@@ -0,0 +1,4 @@
++# PLANTED 2: FAKE synthetic access ID plus AWS's documented example secret.
++# Never issued credentials. No verification requests are made by the demo scanners.
++AWS_ACCESS_KEY_ID=AKIAFAKEDEMONOTREALX
++AWS_SECRET_ACCESS_KEY=wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
+--- a/app/package.json
++++ b/app/package.json
+@@ -11,6 +11,7 @@
+     "node": ">=24"
+   },
+   "dependencies": {
+-    "minimist": "1.2.8"
+-  }
++    "minimist": "0.0.8"
++  },
++  "description": "PLANTED 3: minimist 0.0.8 has known prototype-pollution CVEs; never imported or executed."
+ }
+--- a/app/package-lock.json
++++ b/app/package-lock.json
+@@ -8,20 +8,17 @@
+       "name": "trust-your-code-notes",
+       "version": "1.0.0",
+       "dependencies": {
+-        "minimist": "1.2.8"
++        "minimist": "0.0.8"
+       },
+       "engines": {
+         "node": ">=24"
+       }
+     },
+     "node_modules/minimist": {
+-      "version": "1.2.8",
+-      "resolved": "https://registry.npmjs.org/minimist/-/minimist-1.2.8.tgz",
+-      "integrity": "sha512-2yyAR8qBkN3YuheJanUpWC5U3bb5osDywNB8RzDVlDwDHbocAJveqqj1u8+SVD7jkWT4yvsHCpWqqWqAxb0zCA==",
+-      "license": "MIT",
+-      "funding": {
+-        "url": "https://github.com/sponsors/ljharb"
+-      }
++      "version": "0.0.8",
++      "resolved": "https://registry.npmjs.org/minimist/-/minimist-0.0.8.tgz",
++      "integrity": "sha512-miQKw5Hv4NS1Psg2517mV4e4dYNaO3++hjAvLOAzKqZ61rH8NS1SK+vbfBWZ5PY/Me/bEWhUwqMghEW5Fb9T7Q==",
++      "license": "MIT"
+     }
+   }
+ }
+--- a/app/Dockerfile
++++ b/app/Dockerfile
+@@ -1,8 +1,9 @@
+-FROM node:24-alpine
++# PLANTED 4: unsupported base and root runtime. Never build or deploy this fixture.
++FROM node:16-alpine
+ WORKDIR /app
+ COPY --chown=node:node package.json server.js ./
+ ENV NODE_ENV=production HOST=0.0.0.0
+-USER node
++USER root
+ EXPOSE 8080
+ HEALTHCHECK --interval=30s --timeout=3s CMD node -e "fetch('http://127.0.0.1:8080/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"
+ CMD ["node", "server.js"]
+--- a/app/infra/main.tf
++++ b/app/infra/main.tf
+@@ -18,22 +18,20 @@
+   # checkov:skip=CKV_AWS_18:No access-log destination is provisioned in this non-deployed fixture.
+   # checkov:skip=CKV2_AWS_62:No event consumers in this non-deployed fixture.
+ }
++# PLANTED 5: public ACL, disabled public-access controls, no explicit encryption.
++# Non-deployed fixture. Modern S3 applies default encryption even without this resource.
++resource "aws_s3_bucket_acl" "notes" {
++  bucket = aws_s3_bucket.notes.id
++  acl    = "public-read"
++}
+ resource "aws_s3_bucket_public_access_block" "notes" {
+   bucket                  = aws_s3_bucket.notes.id
+-  block_public_acls       = true
+-  block_public_policy     = true
+-  ignore_public_acls      = true
+-  restrict_public_buckets = true
++  block_public_acls       = false
++  block_public_policy     = false
++  ignore_public_acls      = false
++  restrict_public_buckets = false
+ }
+  #trivy:ignore:AVD-AWS-0132 SSE-S3 is intentional; no customer KMS key in demo.
+-resource "aws_s3_bucket_server_side_encryption_configuration" "notes" {
+-  bucket = aws_s3_bucket.notes.id
+-  rule {
+-    apply_server_side_encryption_by_default {
+-      sse_algorithm = "AES256"
+-    }
+-  }
+-}
+ resource "aws_s3_bucket_versioning" "notes" {
+   bucket = aws_s3_bucket.notes.id
+   versioning_configuration {
+--- a/app/openapi.yaml
++++ b/app/openapi.yaml
+@@ -5,8 +5,8 @@
+   description: In-memory recording fixture. Never deploy the bad PR.
+ servers:
+   - url: https://notes.example.invalid
+-security:
+-  - bearerAuth: []
++# PLANTED 6: unauthenticated contract and unbounded query string.
++security: []
+ paths:
+   /notes:
+     get:
+@@ -16,8 +16,6 @@
+           name: q
+           schema:
+             type: string
+-            maxLength: 100
+-            pattern: '^[a-zA-Z0-9 ._-]*$'
+       responses:
+         '200':
+           description: Matching notes
+@@ -37,8 +35,3 @@
+           description: Unauthorized
+         '400':
+           description: Invalid query
+-components:
+-  securitySchemes:
+-    bearerAuth:
+-      type: http
+-      scheme: bearer
+--- /dev/null
++++ b/.github/workflows/preview.yml
+@@ -0,0 +1,19 @@
++# PLANTED 7: privileged PR context plus PR-head checkout, mutable action, broad token.
++# INERT: unused target branch plus incompatible event guard. Never remove these guards.
++name: Bad preview fixture
++on:
++  pull_request_target:
++    branches: [__never_use_this_demo_branch__]
++permissions: write-all
++jobs:
++  preview:
++    if: github.event_name == 'workflow_dispatch'
++    runs-on: ubuntu-latest
++    steps:
++      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
++        with:
++          ref: ${{ github.event.pull_request.head.sha }}
++          persist-credentials: false
++      - uses: actions/github-script@v8 # Intentionally unpinned fixture
++        with:
++          script: console.log('Inert recording fixture')

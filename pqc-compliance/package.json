@@ -1,0 +1,17 @@
+{
+  "name": "pqc-compliance-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "TLS key exchange, JWT signatures, encryption and password hashing for a PQ migration demo",
+  "engines": { "node": ">=26.13.1" },
+  "scripts": {
+    "certs": "node scripts/certs.mjs",
+    "legacy": "node site-legacy/server.mjs",
+    "pq": "node site-pq/server.mjs",
+    "check": "node scripts/check-tls.mjs",
+    "check:pq-only": "node scripts/check-tls.mjs --pq-only",
+    "tokens": "node tokens/rs256-vs-mldsa.mjs && node tokens/encrypt-rsa-oaep-vs-mlkem.mjs && node tokens/passwords.mjs",
+    "verify": "node scripts/verify.mjs"
+  }
+}

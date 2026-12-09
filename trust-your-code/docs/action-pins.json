@@ -1,0 +1,91 @@
+{
+  "actions/checkout": {
+    "tag": "v7",
+    "sha": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+    "evidence": [
+      "3d3c42e5aac5ba805825da76410c181273ba90b1\trefs/tags/v7"
+    ]
+  },
+  "actions/setup-node": {
+    "tag": "v6",
+    "sha": "249970729cb0ef3589644e2896645e5dc5ba9c38",
+    "evidence": [
+      "249970729cb0ef3589644e2896645e5dc5ba9c38\trefs/tags/v6"
+    ]
+  },
+  "github/codeql-action": {
+    "tag": "v4",
+    "sha": "915412ff23e8b7659517e607487dbeae018f2934",
+    "evidence": [
+      "bf58c2ac1f8060aa73f1225f461c80391348076a\trefs/tags/v4",
+      "915412ff23e8b7659517e607487dbeae018f2934\trefs/tags/v4^{}"
+    ]
+  },
+  "actions/dependency-review-action": {
+    "tag": "v5.0.1",
+    "sha": "bbc44d14a204704ccc493733616cd1e93a0321ec",
+    "evidence": [
+      "bbc44d14a204704ccc493733616cd1e93a0321ec\trefs/tags/v5.0.1"
+    ]
+  },
+  "SonarSource/sonarqube-scan-action": {
+    "tag": "v8.5.1",
+    "sha": "70bad232163b09d998ea0707ee80c0ec80798c16",
+    "evidence": [
+      "70bad232163b09d998ea0707ee80c0ec80798c16\trefs/tags/v8.5.1"
+    ]
+  },
+  "aquasecurity/trivy-action": {
+    "tag": "v0.36.0",
+    "sha": "ed142fd0673e97e23eac54620cfb913e5ce36c25",
+    "evidence": [
+      "a9c7b0f06e461e9d4b4d1711f154ee024b8d7ab8\trefs/tags/v0.36.0",
+      "ed142fd0673e97e23eac54620cfb913e5ce36c25\trefs/tags/v0.36.0^{}"
+    ]
+  },
+  "bridgecrewio/checkov-action": {
+    "tag": "v12.3150.0",
+    "sha": "fbad74212186c2f7e34d7c9ca11520926da12d14",
+    "evidence": [
+      "fbad74212186c2f7e34d7c9ca11520926da12d14\trefs/tags/v12.3150.0"
+    ]
+  },
+  "google/osv-scanner-action": {
+    "tag": "v2.7.1",
+    "sha": "32d3cd482bdadfb38b186c0ad1b031902d55d932",
+    "evidence": [
+      "6bc832ee85d316ab9aeccf71929026841bd0e1ee\trefs/tags/v2.7.1",
+      "32d3cd482bdadfb38b186c0ad1b031902d55d932\trefs/tags/v2.7.1^{}"
+    ]
+  },
+  "ossf/scorecard-action": {
+    "tag": "v2.6.0",
+    "sha": "23f22cd43608bae7a1f1fa2603d7314dee9538a5",
+    "evidence": [
+      "56eaeac26fc540dfface1f07f79b9426f1956b4d\trefs/tags/v2.6.0",
+      "23f22cd43608bae7a1f1fa2603d7314dee9538a5\trefs/tags/v2.6.0^{}"
+    ]
+  },
+  "trufflesecurity/trufflehog": {
+    "tag": "v3.100.1",
+    "sha": "4ef51f69ca6347aaa76a5e64a87eac9c0c909f71",
+    "evidence": [
+      "4ef51f69ca6347aaa76a5e64a87eac9c0c909f71\trefs/tags/v3.100.1"
+    ]
+  },
+  "zaproxy/action-baseline": {
+    "tag": "v0.15.0",
+    "sha": "de8ad967d3548d44ef623df22cf95c3b0baf8b25",
+    "evidence": [
+      "6c5a007541891231cd9e0ddec25d4f25c59c9874\trefs/tags/v0.15.0",
+      "de8ad967d3548d44ef623df22cf95c3b0baf8b25\trefs/tags/v0.15.0^{}"
+    ]
+  },
+  "42Crunch/api-security-audit-action": {
+    "tag": "v4",
+    "sha": "c675c3d41a7932c89d166717572e5c243afaa54d",
+    "evidence": [
+      "c675c3d41a7932c89d166717572e5c243afaa54d\trefs/tags/v4"
+    ]
+  }
+}

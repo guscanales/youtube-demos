@@ -1,0 +1,8 @@
+.tools/
+results/raw/
+node_modules/
+.terraform/
+*.tfstate*
+.env
+__pycache__/
+*.pyc

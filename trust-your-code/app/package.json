@@ -1,0 +1,16 @@
+{
+  "name": "trust-your-code-notes",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node ../scripts/smoke-app.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "minimist": "1.2.8"
+  }
+}

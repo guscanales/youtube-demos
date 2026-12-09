@@ -1,0 +1,16 @@
+/anti-slop/
+/artifacts-dashboard/
+/design-md/
+/git-agents/
+/plan-mode/
+/qwen4-coding/
+/rag/
+.DS_Store
+node_modules/
+.tools/
+results/raw/
+certs/
+.taste-skill/
+.impeccable/
+.venv/
+__pycache__/
