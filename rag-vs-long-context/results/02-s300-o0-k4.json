@@ -1,0 +1,130 @@
+{
+ "label": "02-s300-o0-k4",
+ "mode": "rag",
+ "size": 300,
+ "overlap": 0,
+ "top_k": 4,
+ "prompt": "Answer the question using this documentation.\n\n{context}\n\nQuestion: {question}",
+ "rows": [
+  {
+   "id": "q01",
+   "type": "single_fact",
+   "grade": "RIGHT",
+   "retrieved": 1,
+   "needed": 1,
+   "answer": "Based on the provided documentation, you can open the hotkeys menu to customize/override default hotkeys using the shortcut **`Ctrl/Cmd-Shift-h`**."
+  },
+  {
+   "id": "q02",
+   "type": "single_fact",
+   "grade": "RIGHT",
+   "retrieved": 1,
+   "needed": 1,
+   "answer": "To turn off marimo's built-in (default) code snippets, set `include_default_snippets = false` under the `[snippets]` section in your `marimo.toml` file:\n\n```toml\n[snippets]\ninclude_default_snippets = false\n```"
+  },
+  {
+   "id": "q03",
+   "type": "single_fact",
+   "grade": "IDK",
+   "retrieved": 1,
+   "needed": 1,
+   "answer": "Based on the provided documentation, the specific flag to stop the export as soon as a notebook fails is not mentioned (the text cuts off under the \"Error handling\" section after noting that marimo continues by default)."
+  },
+  {
+   "id": "q04",
+   "type": "single_fact",
+   "grade": "RIGHT",
+   "retrieved": 1,
+   "needed": 1,
+   "answer": "Based on the provided documentation, the environment variable is:\n\n`MARIMO_SERVER_SESSION_COOKIE_PARTITIONED=true`"
+  },
+  {
+   "id": "q05",
+   "type": "single_fact",
+   "grade": "RIGHT",
+   "retrieved": 1,
+   "needed": 1,
+   "answer": "Based on the provided documentation, WASM (WebAssembly) notebooks have a memory limit of **2GB**."
+  },
+  {
+   "id": "q06",
+   "type": "single_fact",
+   "grade": "RIGHT",
+   "retrieved": 1,
+   "needed": 1,
+   "answer": "The marimo lint rule that flags system calls that fail in WASM or Pyodide is **MW002** (`unsafe-system-call`)."
+  },
+  {
+   "id": "q07",
+   "type": "single_fact",
+   "grade": "RIGHT",
+   "retrieved": 1,
+   "needed": 1,
+   "answer": "Based on the provided documentation, you can disable rasterized PNG fallback capture by using the `--no-rasterize-outputs` flag."
+  },
+  {
+   "id": "q08",
+   "type": "buried",
+   "grade": "RIGHT",
+   "retrieved": 1,
+   "needed": 1,
+   "answer": "Based on the documentation, `MARIMO_CACHE_SIGNING_PUBLIC_KEY` must contain the **key itself** (not a path/filename), formatted in **Privacy-Enhanced Mail (PEM)** form."
+  },
+  {
+   "id": "q09",
+   "type": "buried",
+   "grade": "RIGHT",
+   "retrieved": 1,
+   "needed": 1,
+   "answer": "To disable the SQL linter, set the `sql_linter` configuration to `false` in your `pyproject.toml` file."
+  },
+  {
+   "id": "q10",
+   "type": "buried",
+   "grade": "RIGHT",
+   "retrieved": 1,
+   "needed": 1,
+   "answer": "Based on the provided documentation, marimo sends the **`x-opencode-session`** header as a stable session identifier for OpenCode Go."
+  },
+  {
+   "id": "q11",
+   "type": "similar_wording",
+   "grade": "IDK",
+   "retrieved": 1,
+   "needed": 1,
+   "answer": "Based on the provided documentation, the text under the **Excluding code** section is cut off (*\"If you've enabled read-only mode, you...\"*) and does not state what parameter to append to exclude code."
+  },
+  {
+   "id": "q12",
+   "type": "similar_wording",
+   "grade": "RIGHT",
+   "retrieved": 1,
+   "needed": 1,
+   "answer": "Based on the documentation, the lint rule is **MW003** (`incompatible-package`), which checks for packages in the dependency tree that are incompatible with WASM."
+  },
+  {
+   "id": "q13",
+   "type": "similar_wording",
+   "grade": "RIGHT",
+   "retrieved": 1,
+   "needed": 1,
+   "answer": "Based on the documentation, the default value of `--scale` is **2**."
+  },
+  {
+   "id": "q14",
+   "type": "multi_part",
+   "grade": "RIGHT",
+   "retrieved": 1,
+   "needed": 2,
+   "answer": "Based on the documentation, you need to:\n\n* **Runtime configuration:** Enable `cache_cells = true` under `[tool.marimo.runtime]` (in your `pyproject.toml`).\n* **Export flag:** Pass the `--execute` flag (e.g., `marimo export html-wasm notebook.py -o output_dir --execute`)."
+  },
+  {
+   "id": "q15",
+   "type": "multi_part",
+   "grade": "IDK",
+   "retrieved": 2,
+   "needed": 2,
+   "answer": "Based on the provided documentation:\n\n* **Setting to run affected cells automatically on save:**\n  Add or update the `runtime` configuration in your `pyproject.toml` file:\n  ```toml\n  [tool.marimo.runtime]\n  watcher_on_save = \"autorun\"\n  ```\n\n* **Package that improves file watching:**\n  The provided documentation does not mention which package improves file watching (though in Python/marimo ecosystems, this is typically `watchdog`)."
+  }
+ ]
+}

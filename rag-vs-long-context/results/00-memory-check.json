@@ -1,0 +1,130 @@
+{
+ "label": "00-memory-check",
+ "mode": "nocontext",
+ "size": 1000,
+ "overlap": 0,
+ "top_k": 4,
+ "prompt": "Answer the question using this documentation.\n\n{context}\n\nQuestion: {question}",
+ "rows": [
+  {
+   "id": "q01",
+   "type": "single_fact",
+   "grade": "RIGHT",
+   "retrieved": null,
+   "needed": 1,
+   "answer": "In marimo, the keyboard shortcut to open the keyboard shortcuts menu (where you can view and customize hotkeys) is:\n\n* **macOS:** `Cmd + Shift + H`\n* **Windows / Linux:** `Ctrl + Shift + H`\n\n*(You can also open this menu by clicking the keyboard icon located in the bottom-right corner of the notebook interface.)*"
+  },
+  {
+   "id": "q02",
+   "type": "single_fact",
+   "grade": "WRONG",
+   "retrieved": null,
+   "needed": 1,
+   "answer": "To turn off marimo's built-in code snippets, set `include_builtin = false` under the `[snippets]` section in your marimo configuration file.\n\n### In your `marimo.toml` file\n\nAdd or update the `[snippets]` section in your configuration file (typically located at `~/.marimo/marimo.toml` or in your project's root directory):\n\n```toml\n[snippets]\ninclude_builtin = false\n```\n\n### Via the Notebook UI\n\n1. Open the notebook settings by clicking the **Gear icon** (Settings) in the top-right corner.\n2. Navigate to the **Snippets** settings.\n3. Toggle off or uncheck **\"Include built-in snippets\"**."
+  },
+  {
+   "id": "q03",
+   "type": "single_fact",
+   "grade": "WRONG",
+   "retrieved": null,
+   "needed": 1,
+   "answer": "The flag that makes a session snapshot export stop as soon as a notebook fails is **`--fail-fast`**.\n\nFor example:\n```bash\nmarimo export html notebooks/ --fail-fast\n```"
+  },
+  {
+   "id": "q04",
+   "type": "single_fact",
+   "grade": "WRONG",
+   "retrieved": null,
+   "needed": 1,
+   "answer": "The environment variable is:\n\n**`MARIMO_COOKIE_PARTITIONED`**\n\nSetting `MARIMO_COOKIE_PARTITIONED=true` (or `1`) adds the `Partitioned` attribute to marimo's session cookies (using CHIPS / Cookies Having Independent Partitioned State). This allows the marimo app to maintain user sessions when embedded in an `<iframe>` across different domains without being blocked by third-party cookie restrictions."
+  },
+  {
+   "id": "q05",
+   "type": "single_fact",
+   "grade": "RIGHT",
+   "retrieved": null,
+   "needed": 1,
+   "answer": "When running a marimo notebook in WebAssembly (via Pyodide in the browser), the memory limit is constrained by the browser's WebAssembly (Wasm) architecture:\n\n* **Typical practical limit:** Approximately **2 GB** in most browsers.\n* **Theoretical maximum:** **4 GB**, which is the hard limit imposed by the 32-bit address space of standard WebAssembly (`wasm32`).\n\nBecause Pyodide compiles the Python runtime to 32-bit WebAssembly, it cannot exceed the 4 GB address space, and individual browsers (like Chrome, Firefox, or Safari) often impose lower allocation caps\u2014commonly around 2 GB per browser tab."
+  },
+  {
+   "id": "q06",
+   "type": "single_fact",
+   "grade": "WRONG",
+   "retrieved": null,
+   "needed": 1,
+   "answer": "In marimo, the lint rule that flags system calls incompatible with WASM / Pyodide is the **`wasm`** rule.\n\n### Details:\n* **Rule name:** `wasm`\n* **What it flags:** Calls and modules that fail in browser-based WebAssembly/Pyodide environments, such as:\n  * Process and system execution calls (e.g., `subprocess.run`, `subprocess.Popen`, `os.system`, `os.popen`)\n  * Other unsupported platform features like `multiprocessing` or unsupported socket/threading operations.\n* **Usage:** It can be checked using the marimo CLI via `marimo check` or directly in the notebook editor's diagnostics panel when writing code intended for WASM exports (`marimo export html-wasm`)."
+  },
+  {
+   "id": "q07",
+   "type": "single_fact",
+   "grade": "WRONG",
+   "retrieved": null,
+   "needed": 1,
+   "answer": "In **marimo**, there is **no feature or setting for \"rasterized PNG fallback capture\"**, nor is there an option to disable one. \n\n### How marimo exports to PDF\nWhen you run:\n```bash\nmarimo export pdf notebook.py -o notebook.pdf\n```\nmarimo launches a headless Chromium instance (using **Playwright**) and uses Chromium's native print-to-PDF engine (`page.pdf()`). \n\nBecause it prints the live DOM directly:\n- Text, CSS, and SVG elements are rendered natively as **vector graphics** in the PDF.\n- Marimo does not perform a fallback screenshot capture or convert cells to rasterized PNGs.\n\n---\n\n### If you are seeing rasterized outputs in your PDF\n\nIf elements in your exported PDF appear pixelated or rasterized, it is usually due to how specific output types or libraries render content:\n\n1. **Matplotlib / Seaborn plots default to PNG:**\n   By default, Matplotlib renders figures as PNG images in notebooks. To ensure vector output in your PDF, configure Matplotlib to use SVG:\n   ```python\n   import matplotlib.pyplot as plt\n\n   plt.rcParams[\"figure.format\"] = \"svg\"\n   ```\n\n2. **HTML `<canvas>` or WebGL charts:**\n   Libraries that draw directly to an HTML `<canvas>` element (such as certain Plotly or Three.js visualizers) are inherently bitmap/rasterized by the browser when printed to PDF. Switching chart renderers to SVG (where supported by the charting library) will produce vector outputs.\n\n3. **CLI Options for `export pdf`:**\n   The flags supported by `marimo export pdf` are standard options such as:\n   - `--output` / `-o`: Output file path.\n   - `--include-code` / `--no-include-code`: Toggle whether code cells appear in the PDF.\n   - `--sandbox`: Run in an isolated sandbox environment."
+  },
+  {
+   "id": "q08",
+   "type": "buried",
+   "grade": "WRONG",
+   "retrieved": null,
+   "needed": 1,
+   "answer": "In marimo, `MARIMO_CACHE_SIGNING_PUBLIC_KEY`:\n\n### 1. Filename vs. Key Itself\nIt can contain **either**:\n* **The key itself** directly as a string, OR\n* **A path / filename** pointing to a file that contains the key.\n\nMarimo checks if the value corresponds to an existing file path; if it does, it reads the key from the file. Otherwise, it treats the string value as the key itself.\n\n---\n\n### 2. Format\n* **Format:** **PEM format** (standard X.509 / PKCS#8 public key format, typically for Ed25519 or RSA).\n* **Structure:** The key text should begin and end with the standard PEM headers:\n  ```text\n  -----BEGIN PUBLIC KEY-----\n  <base64-encoded key data>\n  -----END PUBLIC KEY-----\n  ```\n* **Environment Variable Tip:** If passing the key string directly via the environment variable (rather than a file path), ensure newlines are preserved or properly formatted (e.g., using literal newlines or `\\n` depending on your environment/shell). Using a file path is often preferred to avoid newline escaping issues in CI/CD or shell environments."
+  },
+  {
+   "id": "q09",
+   "type": "buried",
+   "grade": "RIGHT",
+   "retrieved": null,
+   "needed": 1,
+   "answer": "To disable the SQL linter in marimo via `pyproject.toml`, add the following configuration:\n\n```toml\n[tool.marimo.experimental]\nsql_linter = false\n```\n\n---\n\n### Additional Notes:\n* If you are configuring marimo using `marimo.toml` instead of `pyproject.toml`, the equivalent setting is:\n  ```toml\n  [experimental]\n  sql_linter = false\n  ```\n* You can also toggle this setting directly in the notebook UI by opening the **Settings** menu (the gear icon) and navigating to the **Experimental** tab."
+  },
+  {
+   "id": "q10",
+   "type": "buried",
+   "grade": "WRONG",
+   "retrieved": null,
+   "needed": 1,
+   "answer": "marimo sends the **`X-Marimo-Session-Id`** (or in some implementations, **`X-Session-Id`**) HTTP header to OpenCode Go as the stable session identifier. \n\nThis header transmits the active marimo notebook session ID across requests, allowing OpenCode Go to correlate requests and maintain persistent context/state for that specific session."
+  },
+  {
+   "id": "q11",
+   "type": "similar_wording",
+   "grade": "RIGHT",
+   "retrieved": null,
+   "needed": 1,
+   "answer": "To exclude code from the notebook view, append:\n\n```text\n&include-code=false\n```\n\n*(You use `&` instead of `?` because your URL already contains existing query parameters.)*"
+  },
+  {
+   "id": "q12",
+   "type": "similar_wording",
+   "grade": "WRONG",
+   "retrieved": null,
+   "needed": 1,
+   "answer": "In marimo, the lint rule that checks for WebAssembly compatibility is **`wasm-incompatible`** (often referred to simply as the **WASM** compatibility check). \n\n### What it does:\n* **Transitive Dependency Resolution:** It inspects the imports in your notebook cells, resolves their full dependency tree (including transitive/nested dependencies), and cross-references them against packages supported by Pyodide/WebAssembly.\n* **Compatibility Detection:** It flags packages that rely on native C/C++ extensions or binary wheels that have not been compiled for WASM or are otherwise unsupported in Pyodide.\n* **Use Case:** It alerts you before you export or share notebooks using `marimo export html-wasm` or run them in browser-only environments."
+  },
+  {
+   "id": "q13",
+   "type": "similar_wording",
+   "grade": "RIGHT",
+   "retrieved": null,
+   "needed": 1,
+   "answer": "The default value of `--scale` when exporting an OpenGraph thumbnail in marimo is **`2`** (a 2x device scale factor to ensure the resulting preview image is high-resolution/retina quality)."
+  },
+  {
+   "id": "q14",
+   "type": "multi_part",
+   "grade": "WRONG",
+   "retrieved": null,
+   "needed": 2,
+   "answer": "To bundle cached cell execution into a WebAssembly (WASM) HTML export in marimo:\n\n1. **Runtime configuration:** Enable **cell caching** (or **execution caching**) in the notebook's runtime configuration / settings (Notebook Settings > Runtime).\n2. **Export flag:** Pass the **`--include-cache`** flag when running the export command.\n\n### Example command:\n```bash\nmarimo export html-wasm notebook.py --include-cache -o index.html\n```"
+  },
+  {
+   "id": "q15",
+   "type": "multi_part",
+   "grade": "WRONG",
+   "retrieved": null,
+   "needed": 2,
+   "answer": "To optimize external editor workflow with `marimo edit --watch`:\n\n### 1. Package to improve file watching\nInstall **`watchdog`**:\n```bash\npip install watchdog\n```\nWithout `watchdog`, marimo falls back to polling the filesystem. Installing `watchdog` enables native OS file-system event monitoring for faster, more reliable, and lower-overhead file watching.\n\n---\n\n### 2. `pyproject.toml` setting\nBy default, saving an externally edited notebook reloads the code and marks affected cells as stale. To run them automatically upon saving, set **`on_cell_change = \"autorun\"`** under `[tool.marimo.runtime]` in your `pyproject.toml`:\n\n```toml\n[tool.marimo.runtime]\non_cell_change = \"autorun\"\n```\n\n*(Alternatively, if you use a `marimo.toml` configuration file, put `on_cell_change = \"autorun\"` under the `[runtime]` table.)*"
+  }
+ ]
+}

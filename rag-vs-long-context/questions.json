@@ -1,0 +1,129 @@
+[
+  {
+    "id": "q01",
+    "question": "What keyboard shortcut opens the menu where I can customize marimo hotkeys?",
+    "answer": "Ctrl/Cmd-Shift-h",
+    "source_file": "guides/editor_features/hotkeys.md",
+    "quote": "If you'd like to override the default hotkeys, you can do so in the hotkeys menu (`Ctrl/Cmd-Shift-h`), or modifying your `marimo.toml`.",
+    "type": "single_fact"
+  },
+  {
+    "id": "q02",
+    "question": "How do I turn off marimo's built-in code snippets in my configuration?",
+    "answer": "include_default_snippets = false",
+    "source_file": "guides/configuration/snippets.md",
+    "quote": "You can disable the default snippets by setting `include_default_snippets = false` in your configuration.",
+    "type": "single_fact"
+  },
+  {
+    "id": "q03",
+    "question": "Which flag makes a session snapshot export stop as soon as a notebook fails?",
+    "answer": "--no-continue-on-error",
+    "source_file": "guides/exporting/sessions.md",
+    "quote": "If one notebook fails, marimo continues by default and exits non-zero after processing all targets.\nUse `--no-continue-on-error` to stop at the first failure.",
+    "type": "single_fact"
+  },
+  {
+    "id": "q04",
+    "question": "Which environment variable enables partitioned session cookies for a marimo app embedded on another site?",
+    "answer": "MARIMO_SERVER_SESSION_COOKIE_PARTITIONED=true",
+    "source_file": "guides/deploying/authentication.md",
+    "quote": "Alternatively, set `MARIMO_SERVER_SESSION_COOKIE_PARTITIONED=true` before you\nstart the server. The default is `false`, and the feature requires HTTPS.",
+    "type": "single_fact"
+  },
+  {
+    "id": "q05",
+    "question": "What is the memory limit for a marimo notebook running in WebAssembly?",
+    "answer": "2GB",
+    "source_file": "guides/wasm.md",
+    "quote": "WASM notebooks have a memory limit of 2GB; this may be increased\nin the future.",
+    "type": "single_fact"
+  },
+  {
+    "id": "q06",
+    "question": "Which marimo lint rule flags system calls that fail in WASM or Pyodide?",
+    "answer": "MW002",
+    "source_file": "guides/lint_rules/rules/unsafe_system_call.md",
+    "quote": "MW002: System calls that fail in WASM/Pyodide.",
+    "type": "single_fact"
+  },
+  {
+    "id": "q07",
+    "question": "How do I disable rasterized PNG fallback capture when exporting a notebook to PDF?",
+    "answer": "--no-rasterize-outputs",
+    "source_file": "guides/exporting/pdf.md",
+    "quote": "Rasterized PNG fallback capture for marimo widget HTML (including anywidgets)\nand Vega outputs is enabled by default. Use `--no-rasterize-outputs` to disable\nit.",
+    "type": "single_fact"
+  },
+  {
+    "id": "q08",
+    "question": "Should MARIMO_CACHE_SIGNING_PUBLIC_KEY contain a filename or the key itself, and in what format?",
+    "answer": "The key itself in Privacy-Enhanced Mail (PEM) form, not a path.",
+    "source_file": "api/caching.md",
+    "quote": "To trust another key for\nverification only, set `MARIMO_CACHE_SIGNING_PUBLIC_KEY` to that key. Set each\nvariable to the key itself in Privacy-Enhanced Mail (PEM) form, not a path.",
+    "type": "buried"
+  },
+  {
+    "id": "q09",
+    "question": "What configuration value do I put in pyproject.toml to disable the SQL linter?",
+    "answer": "sql_linter = false",
+    "source_file": "guides/working_with_data/sql.md",
+    "quote": "To disable the linter, you can set the `sql_linter` configuration to `false` in your `pyproject.toml` file or disable it in the marimo editor's settings menu.",
+    "type": "buried"
+  },
+  {
+    "id": "q10",
+    "question": "Which HTTP header does marimo send to OpenCode Go as a stable session identifier?",
+    "answer": "x-opencode-session",
+    "source_file": "guides/configuration/llm_providers.md",
+    "quote": "marimo automatically sends `User-Agent: marimo/<version>`, `x-opencode-client: marimo`, and a stable `x-opencode-session` header for OpenCode Go.",
+    "type": "buried"
+  },
+  {
+    "id": "q11",
+    "question": "My marimo.app link already has query parameters and read-only mode enabled. What do I append to exclude code from the notebook view?",
+    "answer": "&include-code=false",
+    "source_file": "guides/publishing/playground.md",
+    "quote": "If you've\nenabled read-only mode, you can exclude code with\n`&include-code=false`. If you want to include code but have it be hidden\nby default, use the parameter `&show-code=false`.",
+    "type": "similar_wording",
+    "decoy_file": "guides/exporting/webassembly_html.md"
+  },
+  {
+    "id": "q12",
+    "question": "Which lint rule checks for WASM-incompatible packages in the dependency tree, including transitive dependencies?",
+    "answer": "MW003",
+    "source_file": "guides/lint_rules/rules/incompatible_package.md",
+    "quote": "MW003: Packages in the dependency tree incompatible with WASM.\n\n## What it does\n\nReads the notebook's PEP 723 `dependencies`, filters out requirements\nwhose PEP 508 markers exclude Emscripten (for example\n`torch; sys_platform != 'emscripten'`), walks their transitive\ndependency tree via installed metadata, then queries PyPI's JSON API\nto check whether each package has a `py3-none-any`, `emscripten`, or\n`wasm32` wheel available.",
+    "type": "similar_wording",
+    "decoy_file": "guides/lint_rules/rules/incompatible_import.md"
+  },
+  {
+    "id": "q13",
+    "question": "What is the default value of --scale when exporting an OpenGraph thumbnail?",
+    "answer": "2",
+    "source_file": "guides/publishing/thumbnails.md",
+    "quote": "For OpenGraph previews, the default viewport size is 1200x630. marimo also uses a default `--scale 2` so thumbnails are crisp at typical OpenGraph resolutions.",
+    "type": "similar_wording",
+    "decoy_file": "guides/exporting/pdf.md"
+  },
+  {
+    "id": "q14",
+    "question": "To bundle cached cell execution into a WebAssembly HTML export, what runtime configuration do I enable and which export flag do I pass?",
+    "answer": "[tool.marimo.runtime]: cache_cells = true; export flag: --execute.",
+    "source_file": "guides/configuration/runtime_configuration.md",
+    "quote": "By default, marimo only caches the functions or code blocks you explicitly\ndecorate with [`mo.cache`][marimo.cache] or\n[`mo.persistent_cache`][marimo.persistent_cache]. You can instead have marimo\nattempt to cache every executed cell in the notebook by setting `cache_cells`\nin the runtime configuration:\n\n```toml title=\"pyproject.toml\"\n[tool.marimo.runtime]\ncache_cells = true\n```",
+    "type": "multi_part",
+    "source_file_2": "guides/exporting/webassembly_html.md",
+    "quote_2": "If your\nnotebook has [automatic cell\ncaching](../../api/caching.md#automatic-cell-caching) enabled, `--execute` runs\nthe notebook once and bundles the resulting cell cache into the export."
+  },
+  {
+    "id": "q15",
+    "question": "I use marimo edit --watch with an external editor. What package improves file watching, and what pyproject.toml setting makes affected cells run automatically when I save?",
+    "answer": "Install watchdog; set watcher_on_save = \"autorun\" under [tool.marimo.runtime].",
+    "source_file": "guides/editor_features/watching.md",
+    "quote": "For better performance, install [watchdog](https://pypi.org/project/watchdog/).\n    Without watchdog, marimo resorts to polling.",
+    "type": "multi_part",
+    "source_file_2": "guides/editor_features/watching.md",
+    "quote_2": "If you want to run all affected cells automatically when you save, change the\n`runtime` config in your `pyproject.toml` file.\n\n```toml\n[tool.marimo.runtime]\nwatcher_on_save = \"autorun\"\n```"
+  }
+]
