@@ -75,7 +75,7 @@ You are my AI operating system. I want one folder of plain Markdown notes that y
 6. Rules: never store passwords, account numbers or ID numbers. Ask before deleting anything. When I correct you, add the lesson to CLAUDE.md under "Lessons learned".
 
 If you can't create files directly, give me each file's path and full content so I can paste them into Obsidian.
-Template to copy from: https://github.com/guscanales/ai-os
+Template to copy from: https://github.com/guscanales/youtube-demos/tree/main/ai-os
 ```
 
 ## Using the example
