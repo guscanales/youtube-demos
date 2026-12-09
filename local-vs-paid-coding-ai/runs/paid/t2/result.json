@@ -1,0 +1,55 @@
+{
+ "config": "paid",
+ "task": "t2",
+ "model": "subscription default",
+ "seconds": 60.1,
+ "timed_out": false,
+ "turns": 7,
+ "cost_usd": 0.6463028000000001,
+ "usage": {
+  "input_tokens": 14,
+  "cache_creation_input_tokens": 55963,
+  "cache_read_input_tokens": 365814,
+  "output_tokens": 6269,
+  "output_tokens_details": {
+   "thinking_tokens": 603
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 55963,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 634,
+    "cache_read_input_tokens": 66053,
+    "cache_creation_input_tokens": 921,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 921
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "answer": "I split `naturaldelta` into private helpers, and the test suite passes: 731 passed, 132 skipped. No test files were touched.\n\n`naturaldelta` now validates its arguments, computes years, days and months, and hands off to one helper per range. All helpers are in `src/humanize/time.py`:\n\n- `_parse_minimum_unit` checks `minimum_unit` and raises the same `ValueError` as before.\n- `_to_timedelta` turns the input into a timedelta, or returns `str(value)` for NaN, inf and other values it can't convert. Too-large finite values still raise `OverflowError`.\n- `_naturaldelta_under_a_second` handles microseconds, milliseconds and \"a moment\".\n- `_naturaldelta_under_a_day` handles seconds, minutes and hours.\n- `_naturaldelta_under_a_year` handles days and months.\n- `_naturaldelta_one_year` handles \"1 year, N months/days\", including rounding up to \"2 years\".\n- `_naturaldelta_years` handles two years or more, with comma formatting.\n\nI made two small simplifications that give the same results. The minute and hour checks no longer repeat lower bounds that earlier branches already rule out. And `years += 1` became `years = 2`, since that branch only runs when `years == 1`.\n\nTo make sure nothing changed, I also ran the original function from `HEAD` and the new one side by side on about 424,000 inputs. These included edge values, NaN and inf, strings, `None`, very large numbers, random floats and timedeltas, every day count up to 800, and all the `months` and `minimum_unit` options. Results and exceptions were identical in every case.\n\nI couldn't run ruff or mypy because neither is installed in that virtualenv. Nothing is committed yet.",
+ "checks": {
+  "suite": true,
+  "suite_out": "\u001b[32m\u001b[32m\u001b[1m731 passed\u001b[0m, \u001b[33m132 skipped\u001b[0m\u001b[32m in 0.71s\u001b[0m\u001b[0m",
+  "tests_untouched": true,
+  "body_lines": [
+   121,
+   18
+  ],
+  "shorter_30pct": true,
+  "pass": true
+ }
+}

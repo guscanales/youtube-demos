@@ -1,0 +1,15 @@
+{
+ "config": "mac",
+ "model": "Qwen4-35B-A3B-oQ4e-mtp",
+ "files": 320,
+ "chars": 2307398,
+ "usage": {},
+ "error": "HTTPError: b'{\"error\":{\"message\":\"oMLX prefill memory guard rejected this prompt: Prefill would require ~38.78 GB peak (current 21.42 GB + KV+SDPA 17.36 GB) but the prefill limit is 37.58 GB (dynamic ceiling 38.74 GB - safety margin 1.16 GB). Close other apps to free RAM (macOS and other apps leave oMLX 38.74 GB of the 46.50 GB static cap, and oMLX itself uses 21.42 GB of that), raise memory_guard_tier (safe \\xe2\\x86\\x92 balanced \\xe2\\x86\\x92 aggressive), or reduce context length. To continue, set Memory Guard to aggressive, '",
+ "prefill_s": null,
+ "total_s": 4.4,
+ "found": [],
+ "found_n": 0,
+ "of": 18,
+ "invented": [],
+ "answer": ""
+}

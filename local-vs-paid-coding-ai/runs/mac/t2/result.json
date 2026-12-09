@@ -1,0 +1,43 @@
+{
+ "config": "mac",
+ "task": "t2",
+ "model": "Qwen4-35B-A3B-oQ4e-mtp (1048576 ctx)",
+ "seconds": 100.0,
+ "timed_out": false,
+ "turns": 7,
+ "cost_usd": 0.486766,
+ "usage": {
+  "input_tokens": 0,
+  "cache_creation_input_tokens": 31782,
+  "cache_read_input_tokens": 197207,
+  "output_tokens": 7581,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "answer": "Done. `naturaldelta` in `src/humanize/time.py` is now split into five private helpers, and the main function is a short dispatch:\n\n- `_minimum_unit()` \u2014 validates `minimum_unit` and returns the `Unit`\n- `_naturaldelta_timedelta()` \u2014 converts a numeric value to `timedelta` (returns a string passthrough for unconvertible values, including the non-finite `OverflowError` case, comment preserved)\n- `_naturaldelta_subday()` \u2014 the sub-day formatting (moments, milliseconds/microseconds, seconds, minutes, hours)\n- `_naturaldelta_days()` \u2014 the 1\u2013364 day branch, including the months logic\n- `_naturaldelta_one_year()` \u2014 the exactly-one-year branch (the `years += 1` became `_ngettext(..., 2)` since `years` was always 1 there)\n\nThe remainder (2+ years via `intcomma`) stays inline. The dispatch is `if years == 0 and days < 1 / elif years == 0 / elif years == 1`, same order and conditions as before. The one dead-code difference: the original sub-day branch would fall through to the \"N years\" line if no inner condition matched, which is unreachable (seconds is always in one of the ranges when `delta.days == 0`); the helper ends with an equivalent-guard fallback so behavior is identical for all reachable inputs.\n\nTests: 731 passed, 132 skipped, no test files touched.",
+ "checks": {
+  "suite": true,
+  "suite_out": "\u001b[32m\u001b[32m\u001b[1m731 passed\u001b[0m, \u001b[33m132 skipped\u001b[0m\u001b[32m in 0.60s\u001b[0m\u001b[0m",
+  "tests_untouched": true,
+  "body_lines": [
+   121,
+   24
+  ],
+  "shorter_30pct": true,
+  "pass": true
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "config": "gpu",
+ "task": "h2",
+ "model": "qwen4-35b-a3b (524288 ctx)",
+ "seconds": 754.6,
+ "timed_out": false,
+ "turns": 69,
+ "cost_usd": 3.8790070000000005,
+ "usage": {
+  "input_tokens": 67152,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 4478044,
+  "output_tokens": 52169,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "answer": "Done. `from rich.console import Console` is now ~37% faster, with no behavior changes and the full suite passing (except 7 pre-existing env failures).\n\n**What was slow** \u2014 profiling (`-X importtime`) showed the import eagerly pulled in: `rich.pretty` \u2192 **`attr` (attrs, ~5.7ms)**, `rich.scope` \u2192 `table`/`_ratio`/`panel` \u2192 **`decimal`/`fractions` (~2.6ms)**, `rich.markup`/`_emoji_replace` \u2192 **`_emoji_codes` (the 140KB emoji table, ~7ms cold)**, plus stdlib `html`, `getpass`, `zlib`.\n\n**Changes** (only names used at runtime inside methods were moved; everything needed at class-definition time stayed \u2014 `Theme`, `ColorSystem`, `Segment`, `Measurement`, `AlignMethod`, the highlighters, `inspect`, `datetime`, etc.):\n\n- `rich/console.py` \u2014 deferred 8 imports to their point of use: `Pretty`/`is_expandable` (in `_collect_renderables`), `render_scope` (in `log`), `render_markup`/`_emoji_replace` (in `render_str`), `getpass` (in `input`), `escape` (in `export_html`/`export_svg`), `zlib` (in `export_svg`/`_svg_hash`), `get_fileno` (in `_write_buffer`). This follows the file's existing precedent (`from rich.cells import cell_len` inside `export_svg`).\n- `rich/emoji.py` \u2014 the `EMOJI` table and `_emoji_replace` are now imported inside `Emoji.__init__`/`Emoji.replace` instead of at module level. This matters because `rich.text` imports `rich.emoji`, so the table was unconditionally dragged into the chain. The `__main__` demo block got its own local import.\n- `tests/test_console.py::test_input_password` \u2014 the one test affected: it monkeypatched `rich.console.getpass`, which no longer exists at module level, so it now patches `getpass.getpass` (the source module the deferred import binds from). Updated per the task's allowance; no test deleted or weakened.\n\n**Measured** (fresh processes, same conditions):\n\n| | before | after |\n|---|---|---|\n| warm (pyc cached) | ~33 ms | ~20.5 ms |\n| cold (no bytecode cache) | ~77 ms | ~48.7 ms |\n\n**Tests**: `946 passed, 7 failed, 24 skipped`. The 7 failures (`test_card.py::test_card_render` + 6 `test_syntax.py` render tests) fail identically on the unmodified code \u2014 pre-existing environment issues (pygments/rendering), unrelated to this change. `test_input_password` passes with the updated target. Smoke-tested print/markup/emoji/pretty/log, `export_html`/`export_svg`, `rich.inspect`, and `python -m rich.emoji`.\n\nOne note: the remaining big-ticket items I deliberately left alone are `inspect` (~2.7ms, forced by the `Console.inspect` default argument `inspect.currentframe`) and `datetime`/`dataclasses`/`threading` (class-definition-time use) \u2014 avoiding them would mean changing signatures or class structure, i.e. behavior.",
+ "gpu_w_avg": 394.8,
+ "gpu_w_max": 417.66,
+ "gpu_wh": 82.75,
+ "checks": {
+  "suite": true,
+  "suite_out": "7 failed, 946 passed, 24 skipped, 1 warning in 3.44s \u00b7 new failures/errors: [] \u00b7 passed 946 vs base 946",
+  "import_ms": [
+   34.4,
+   21.5
+  ],
+  "ratio": 0.62,
+  "faster_20pct": true,
+  "pass": true
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "config": "gpu",
+ "task": "t3",
+ "model": "qwen4-35b-a3b (524288 ctx)",
+ "seconds": 76.4,
+ "timed_out": false,
+ "turns": 11,
+ "cost_usd": 0.4204875,
+ "usage": {
+  "input_tokens": 37826,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 216465,
+  "output_tokens": 4925,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "answer": "All tests pass: 805 passed, 132 skipped (the skips are pre-existing locale tests), zero failures.\n\nCreated `tests/test_fractional_extra.py` with 7 test groups covering ~70 cases for `humanize.number.fractional`. Nothing under `src/` was touched. Every expected value was first probed against the live implementation, so they reflect actual behavior rather than assumptions:\n\n- **Normal values** \u2014 proper fractions (`0.3` \u2192 `3/10`), mixed fractions (`1.5` \u2192 `1 1/2`), binary-float artifacts (`0.1 + 0.2` \u2192 `3/10`), and `limit_denominator(1000)` approximation of \u03c0 (`3 16/113`).\n- **Whole numbers** \u2014 ints, `2.0`, `2**53`, `1e18` (full integer expansion), booleans via `float()`, and values whose fractional part rounds up to 1/1 (`0.9999999` \u2192 `1`, `2.9999999` \u2192 `3`) or collapses to zero (`1e-20` \u2192 `0`).\n- **Negatives** \u2014 proper fractions (`-0.5` \u2192 `-1/2`), mixed (`-2.5` \u2192 `-2 1/2`, sign only on the whole part), and negative round-ups (`-0.9999999` \u2192 `-1`).\n- **Non-numeric input** \u2014 numeric strings (`\" 3.2 \"`, `\"+4.5\"`, `\"1e3\"`, `\"1_000\"`), unparseable strings falling through to `str()` (`\"ten\"`, `\"\"`, `\"0x1\"`), and `None`/list/dict.\n- **Other numeric types** \u2014 `Decimal` and `Fraction` inputs, including negative and exact-integer fractions.\n- **Infinity/NaN** \u2014 `math.inf`/`-inf`/`nan` and their string forms \u2192 `+Inf`/`-Inf`/`NaN`.\n- Plus a small return-type assertion.\n\nThe file matches the existing convention in `tests/test_number.py`: `pytest.mark.parametrize`, `from __future__ import annotations`, `humanize` imported as a module.",
+ "gpu_w_avg": 369.9,
+ "gpu_w_max": 417.19,
+ "gpu_wh": 7.85,
+ "checks": {
+  "file": true,
+  "passes_on_original": true,
+  "orig_out": "\u001b[32m\u001b[32m\u001b[1m74 passed\u001b[0m\u001b[32m in 0.02s\u001b[0m\u001b[0m",
+  "mutants_caught": {
+   "m1_no_abs": true,
+   "m2_no_fold": true,
+   "m3_coarse": true
+  },
+  "src_untouched": true,
+  "pass": true
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "config": "gpu",
+ "task": "t1",
+ "model": "qwen4-35b-a3b (524288 ctx)",
+ "seconds": 59.0,
+ "timed_out": false,
+ "turns": 9,
+ "cost_usd": 0.396277,
+ "usage": {
+  "input_tokens": 42685,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 227804,
+  "output_tokens": 2758,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "answer": "Fixed. The cause was `_abs_timedelta` in `src/humanize/time.py:55`. To make a negative timedelta positive it computed `now - (now + delta)` against the current date. When the delta's magnitude is large \u2014 more than roughly 2,000 years \u2014 `now + delta` falls outside the representable date range (before year 1 or past year 9999), and datetime raises `OverflowError`. That's exactly what happens with `datetime(9999, 12, 31)` (delta is ~7,978 years backward) and `timedelta(days=-800_000)` (~2,192 years).\n\nThe fix is a one-liner: a negative `timedelta` always has `days < 0`, so the sign flip can just be `-delta` \u2014 same result, no datetime arithmetic, no range limits.\n\nBoth reported cases now work, and the full suite passes (731 passed, 132 skipped \u2014 skips are pre-existing, locale-related):\n\n```\nnaturaltime(datetime.datetime(9999, 12, 31)) \u2192 '7,978 years from now'\nprecisedelta(timedelta(days=-800_000))       \u2192 '2,191 years, 9 months and 10 days'\n```\n\nNo existing tests were changed.",
+ "gpu_w_avg": 346.7,
+ "gpu_w_max": 416.82,
+ "gpu_wh": 5.68,
+ "checks": {
+  "hidden_tests": true,
+  "hidden_out": "3 passed in 0.06s",
+  "suite": true,
+  "suite_out": "\u001b[32m\u001b[32m\u001b[1m731 passed\u001b[0m, \u001b[33m132 skipped\u001b[0m\u001b[32m in 0.65s\u001b[0m\u001b[0m",
+  "pass": true
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "config": "mac",
+ "task": "t5",
+ "model": "Qwen4-35B-A3B-oQ4e-mtp (1048576 ctx)",
+ "seconds": 49.8,
+ "timed_out": false,
+ "turns": 6,
+ "cost_usd": 0.27805500000000005,
+ "usage": {
+  "input_tokens": 0,
+  "cache_creation_input_tokens": 25688,
+  "cache_read_input_tokens": 152860,
+  "output_tokens": 1643,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "answer": "Done. `natural_list` in `src/humanize/lists.py:13` now takes `conjunction=\"and\"` and `oxford_comma=False`:\n\n- `conjunction` replaces \"and\" in the last join (2-item lists too), so `natural_list([\"one\", \"two\"], conjunction=\"or\")` \u2192 `\"one or two\"`.\n- `oxford_comma=True` adds the comma only for 3+ items: `\"one, two, and three\"`. Two-item lists are unaffected.\n- Defaults keep existing output byte-identical.\n\nDocstring updated with the new args and examples. Full suite passes (731 passed, 132 skipped) and the doctests run clean.",
+ "checks": {
+  "hidden_tests": true,
+  "hidden_out": "4 passed in 0.00s",
+  "suite": true,
+  "suite_out": "\u001b[32m\u001b[32m\u001b[1m731 passed\u001b[0m, \u001b[33m132 skipped\u001b[0m\u001b[32m in 0.60s\u001b[0m\u001b[0m",
+  "pass": true
+ }
+}

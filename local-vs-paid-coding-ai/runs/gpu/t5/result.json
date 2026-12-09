@@ -1,0 +1,42 @@
+{
+ "config": "gpu",
+ "task": "t5",
+ "model": "qwen4-35b-a3b (524288 ctx)",
+ "seconds": 35.0,
+ "timed_out": false,
+ "turns": 5,
+ "cost_usd": 0.2606855,
+ "usage": {
+  "input_tokens": 35135,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 109621,
+  "output_tokens": 1208,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "answer": "Done. `natural_list` in `src/humanize/lists.py:13` now takes `conjunction=\"and\"` and `oxford_comma=False`; the defaults produce byte-identical output to before. With `conjunction=\"or\"` the last two items join with \"or\", and `oxford_comma=True` adds the comma before the conjunction only when there are three or more items. Docstring updated with examples for both.\n\nFull suite: 731 passed, 132 skipped.",
+ "gpu_w_avg": 378.1,
+ "gpu_w_max": 415.99,
+ "gpu_wh": 3.68,
+ "checks": {
+  "hidden_tests": true,
+  "hidden_out": "4 passed in 0.00s",
+  "suite": true,
+  "suite_out": "\u001b[32m\u001b[32m\u001b[1m731 passed\u001b[0m, \u001b[33m132 skipped\u001b[0m\u001b[32m in 0.59s\u001b[0m\u001b[0m",
+  "pass": true
+ }
+}

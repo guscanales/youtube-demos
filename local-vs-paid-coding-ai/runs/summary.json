@@ -1,0 +1,392 @@
+[
+ {
+  "config": "gpu",
+  "task": "h1",
+  "model": "qwen4-35b-a3b (524288 ctx)",
+  "seconds": 204.7,
+  "timed_out": false,
+  "turns": 44,
+  "cost_usd": 1.6290235000000004,
+  "gpu_w_avg": 357.2,
+  "gpu_w_max": 417.68,
+  "gpu_wh": 20.31,
+  "checks": {
+   "hidden_tests": true,
+   "hidden_out": "1 passed in 0.03s",
+   "suite": true,
+   "suite_out": "7 failed, 930 passed, 24 skipped, 1 warning in 3.55s \u00b7 new failures/errors: [] \u00b7 passed 930 vs base 927",
+   "pass": true
+  }
+ },
+ {
+  "config": "gpu",
+  "task": "h2",
+  "model": "qwen4-35b-a3b (524288 ctx)",
+  "seconds": 754.6,
+  "timed_out": false,
+  "turns": 69,
+  "cost_usd": 3.8790070000000005,
+  "gpu_w_avg": 394.8,
+  "gpu_w_max": 417.66,
+  "gpu_wh": 82.75,
+  "checks": {
+   "suite": true,
+   "suite_out": "7 failed, 946 passed, 24 skipped, 1 warning in 3.44s \u00b7 new failures/errors: [] \u00b7 passed 946 vs base 946",
+   "import_ms": [
+    34.4,
+    21.5
+   ],
+   "ratio": 0.62,
+   "faster_20pct": true,
+   "pass": true
+  }
+ },
+ {
+  "config": "gpu",
+  "task": "t1",
+  "model": "qwen4-35b-a3b (524288 ctx)",
+  "seconds": 59.0,
+  "timed_out": false,
+  "turns": 9,
+  "cost_usd": 0.396277,
+  "gpu_w_avg": 346.7,
+  "gpu_w_max": 416.82,
+  "gpu_wh": 5.68,
+  "checks": {
+   "hidden_tests": true,
+   "hidden_out": "3 passed in 0.06s",
+   "suite": true,
+   "suite_out": "\u001b[32m\u001b[32m\u001b[1m731 passed\u001b[0m, \u001b[33m132 skipped\u001b[0m\u001b[32m in 0.65s\u001b[0m\u001b[0m",
+   "pass": true
+  }
+ },
+ {
+  "config": "gpu",
+  "task": "t2",
+  "model": "qwen4-35b-a3b (524288 ctx)",
+  "seconds": 102.7,
+  "timed_out": false,
+  "turns": 7,
+  "cost_usd": 0.4810655,
+  "gpu_w_avg": 372.3,
+  "gpu_w_max": 416.81,
+  "gpu_wh": 10.62,
+  "checks": {
+   "suite": true,
+   "suite_out": "\u001b[32m\u001b[32m\u001b[1m731 passed\u001b[0m, \u001b[33m132 skipped\u001b[0m\u001b[32m in 0.59s\u001b[0m\u001b[0m",
+   "tests_untouched": true,
+   "body_lines": [
+    121,
+    21
+   ],
+   "shorter_30pct": true,
+   "pass": true
+  }
+ },
+ {
+  "config": "gpu",
+  "task": "t3",
+  "model": "qwen4-35b-a3b (524288 ctx)",
+  "seconds": 76.4,
+  "timed_out": false,
+  "turns": 11,
+  "cost_usd": 0.4204875,
+  "gpu_w_avg": 369.9,
+  "gpu_w_max": 417.19,
+  "gpu_wh": 7.85,
+  "checks": {
+   "file": true,
+   "passes_on_original": true,
+   "orig_out": "\u001b[32m\u001b[32m\u001b[1m74 passed\u001b[0m\u001b[32m in 0.02s\u001b[0m\u001b[0m",
+   "mutants_caught": {
+    "m1_no_abs": true,
+    "m2_no_fold": true,
+    "m3_coarse": true
+   },
+   "src_untouched": true,
+   "pass": true
+  }
+ },
+ {
+  "config": "gpu",
+  "task": "t4",
+  "model": "qwen4-35b-a3b (524288 ctx)",
+  "seconds": 59.6,
+  "timed_out": false,
+  "turns": 9,
+  "cost_usd": 0.35521250000000004,
+  "gpu_w_avg": 372.4,
+  "gpu_w_max": 418.06,
+  "gpu_wh": 6.17,
+  "checks": {
+   "files_untouched": true,
+   "pass": true,
+   "hand_score": "3/3"
+  }
+ },
+ {
+  "config": "gpu",
+  "task": "t5",
+  "model": "qwen4-35b-a3b (524288 ctx)",
+  "seconds": 35.0,
+  "timed_out": false,
+  "turns": 5,
+  "cost_usd": 0.2606855,
+  "gpu_w_avg": 378.1,
+  "gpu_w_max": 415.99,
+  "gpu_wh": 3.68,
+  "checks": {
+   "hidden_tests": true,
+   "hidden_out": "4 passed in 0.00s",
+   "suite": true,
+   "suite_out": "\u001b[32m\u001b[32m\u001b[1m731 passed\u001b[0m, \u001b[33m132 skipped\u001b[0m\u001b[32m in 0.59s\u001b[0m\u001b[0m",
+   "pass": true
+  }
+ },
+ {
+  "config": "mac",
+  "task": "h1",
+  "model": "Qwen4-35B-A3B-oQ4e-mtp (524288 ctx)",
+  "seconds": 381.4,
+  "timed_out": false,
+  "turns": 53,
+  "cost_usd": 2.1521974999999998,
+  "checks": {
+   "hidden_tests": true,
+   "hidden_out": "1 passed in 0.02s",
+   "suite": true,
+   "suite_out": "7 failed, 928 passed, 24 skipped, 1 warning in 3.39s \u00b7 new failures/errors: [] \u00b7 passed 928 vs base 927",
+   "pass": true
+  }
+ },
+ {
+  "config": "mac",
+  "task": "h2",
+  "model": "Qwen4-35B-A3B-oQ4e-mtp (524288 ctx)",
+  "seconds": 1500.0,
+  "timed_out": true,
+  "turns": null,
+  "cost_usd": null,
+  "checks": {
+   "suite": true,
+   "suite_out": "7 failed, 946 passed, 24 skipped, 1 warning in 3.92s \u00b7 new failures/errors: [] \u00b7 passed 946 vs base 946",
+   "import_ms": [
+    29.0,
+    29.2
+   ],
+   "ratio": 1.01,
+   "faster_20pct": false,
+   "pass": false
+  }
+ },
+ {
+  "config": "mac",
+  "task": "t1",
+  "model": "Qwen4-35B-A3B-oQ4e-mtp (1048576 ctx)",
+  "seconds": 97.6,
+  "timed_out": false,
+  "turns": 13,
+  "cost_usd": 0.5688345000000001,
+  "checks": {
+   "hidden_tests": true,
+   "hidden_out": "3 passed in 0.03s",
+   "suite": true,
+   "suite_out": "\u001b[32m\u001b[32m\u001b[1m731 passed\u001b[0m, \u001b[33m132 skipped\u001b[0m\u001b[32m in 0.59s\u001b[0m\u001b[0m",
+   "pass": true
+  }
+ },
+ {
+  "config": "mac",
+  "task": "t2",
+  "model": "Qwen4-35B-A3B-oQ4e-mtp (1048576 ctx)",
+  "seconds": 100.0,
+  "timed_out": false,
+  "turns": 7,
+  "cost_usd": 0.486766,
+  "checks": {
+   "suite": true,
+   "suite_out": "\u001b[32m\u001b[32m\u001b[1m731 passed\u001b[0m, \u001b[33m132 skipped\u001b[0m\u001b[32m in 0.60s\u001b[0m\u001b[0m",
+   "tests_untouched": true,
+   "body_lines": [
+    121,
+    24
+   ],
+   "shorter_30pct": true,
+   "pass": true
+  }
+ },
+ {
+  "config": "mac",
+  "task": "t3",
+  "model": "Qwen4-35B-A3B-oQ4e-mtp (1048576 ctx)",
+  "seconds": 262.4,
+  "timed_out": false,
+  "turns": 16,
+  "cost_usd": 0.928355,
+  "checks": {
+   "file": true,
+   "passes_on_original": true,
+   "orig_out": "\u001b[32m\u001b[32m\u001b[1m71 passed\u001b[0m\u001b[32m in 0.02s\u001b[0m\u001b[0m",
+   "mutants_caught": {
+    "m1_no_abs": true,
+    "m2_no_fold": true,
+    "m3_coarse": true
+   },
+   "src_untouched": true,
+   "pass": true
+  }
+ },
+ {
+  "config": "mac",
+  "task": "t4",
+  "model": "Qwen4-35B-A3B-oQ4e-mtp (1048576 ctx)",
+  "seconds": 114.8,
+  "timed_out": false,
+  "turns": 7,
+  "cost_usd": 0.43788775,
+  "checks": {
+   "files_untouched": true,
+   "pass": true,
+   "hand_score": "3/3"
+  }
+ },
+ {
+  "config": "mac",
+  "task": "t5",
+  "model": "Qwen4-35B-A3B-oQ4e-mtp (1048576 ctx)",
+  "seconds": 49.8,
+  "timed_out": false,
+  "turns": 6,
+  "cost_usd": 0.27805500000000005,
+  "checks": {
+   "hidden_tests": true,
+   "hidden_out": "4 passed in 0.00s",
+   "suite": true,
+   "suite_out": "\u001b[32m\u001b[32m\u001b[1m731 passed\u001b[0m, \u001b[33m132 skipped\u001b[0m\u001b[32m in 0.60s\u001b[0m\u001b[0m",
+   "pass": true
+  }
+ },
+ {
+  "config": "paid",
+  "task": "h1",
+  "model": "subscription default",
+  "seconds": 57.9,
+  "timed_out": false,
+  "turns": 9,
+  "cost_usd": 0.5813446,
+  "checks": {
+   "hidden_tests": true,
+   "hidden_out": "1 passed in 0.03s",
+   "suite": true,
+   "suite_out": "7 failed, 928 passed, 24 skipped, 1 warning in 3.49s \u00b7 new failures/errors: [] \u00b7 passed 928 vs base 927",
+   "pass": true
+  }
+ },
+ {
+  "config": "paid",
+  "task": "h2",
+  "model": "subscription default",
+  "seconds": 116.7,
+  "timed_out": false,
+  "turns": 20,
+  "cost_usd": 1.0967474,
+  "checks": {
+   "suite": true,
+   "suite_out": "7 failed, 946 passed, 24 skipped, 1 warning in 3.53s \u00b7 new failures/errors: [] \u00b7 passed 946 vs base 946",
+   "import_ms": [
+    36.4,
+    18.4
+   ],
+   "ratio": 0.51,
+   "faster_20pct": true,
+   "pass": true
+  }
+ },
+ {
+  "config": "paid",
+  "task": "t1",
+  "model": "subscription default",
+  "seconds": 63.9,
+  "timed_out": false,
+  "turns": 13,
+  "cost_usd": 0.6643266,
+  "checks": {
+   "hidden_tests": true,
+   "hidden_out": "3 passed in 0.03s",
+   "suite": true,
+   "suite_out": "\u001b[32m\u001b[32m\u001b[1m737 passed\u001b[0m, \u001b[33m132 skipped\u001b[0m\u001b[32m in 0.71s\u001b[0m\u001b[0m",
+   "pass": true
+  }
+ },
+ {
+  "config": "paid",
+  "task": "t2",
+  "model": "subscription default",
+  "seconds": 60.1,
+  "timed_out": false,
+  "turns": 7,
+  "cost_usd": 0.6463028000000001,
+  "checks": {
+   "suite": true,
+   "suite_out": "\u001b[32m\u001b[32m\u001b[1m731 passed\u001b[0m, \u001b[33m132 skipped\u001b[0m\u001b[32m in 0.71s\u001b[0m\u001b[0m",
+   "tests_untouched": true,
+   "body_lines": [
+    121,
+    18
+   ],
+   "shorter_30pct": true,
+   "pass": true
+  }
+ },
+ {
+  "config": "paid",
+  "task": "t3",
+  "model": "subscription default",
+  "seconds": 48.2,
+  "timed_out": false,
+  "turns": 9,
+  "cost_usd": 0.5909139999999999,
+  "checks": {
+   "file": true,
+   "passes_on_original": true,
+   "orig_out": "\u001b[32m\u001b[32m\u001b[1m94 passed\u001b[0m\u001b[32m in 0.03s\u001b[0m\u001b[0m",
+   "mutants_caught": {
+    "m1_no_abs": true,
+    "m2_no_fold": true,
+    "m3_coarse": true
+   },
+   "src_untouched": true,
+   "pass": true
+  }
+ },
+ {
+  "config": "paid",
+  "task": "t4",
+  "model": "subscription default",
+  "seconds": 21.7,
+  "timed_out": false,
+  "turns": 4,
+  "cost_usd": 0.47064780000000006,
+  "checks": {
+   "files_untouched": true,
+   "pass": true,
+   "hand_score": "3/3"
+  }
+ },
+ {
+  "config": "paid",
+  "task": "t5",
+  "model": "subscription default",
+  "seconds": 35.0,
+  "timed_out": false,
+  "turns": 7,
+  "cost_usd": 0.49049820000000005,
+  "checks": {
+   "hidden_tests": true,
+   "hidden_out": "4 passed in 0.01s",
+   "suite": true,
+   "suite_out": "\u001b[32m\u001b[32m\u001b[1m741 passed\u001b[0m, \u001b[33m132 skipped\u001b[0m\u001b[32m in 0.75s\u001b[0m\u001b[0m",
+   "pass": true
+  }
+ }
+]

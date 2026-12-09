@@ -1,0 +1,42 @@
+{
+ "config": "gpu",
+ "task": "h1",
+ "model": "qwen4-35b-a3b (524288 ctx)",
+ "seconds": 204.7,
+ "timed_out": false,
+ "turns": 44,
+ "cost_usd": 1.6290235000000004,
+ "usage": {
+  "input_tokens": 58020,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 2050597,
+  "output_tokens": 12545,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "answer": "Fixed. The 7 remaining failures (`test_card_render` + 6 in `test_syntax.py`) are pre-existing \u2014 identical set on the unmodified checkout (pygments version mismatch in the venv). With the fix: 930 passed vs 927 baseline, the +3 being the new regression tests.\n\n**Cause:** `Console.print(..., style=...)` wraps rendered segments with `Segment.apply_style`, which styles *every* segment including the trailing `\"\\n\"` segment that `Text.render` emits for `end`. With `soft_wrap=True`, `print` sets `crop=False`, so those segments go straight into the buffer and the newline is written as `\\e[34;47m\\n\\e[0m` \u2014 the reset lands *after* the newline, leaving the terminal in \"blue on white\" state and bleeding the background onto subsequent output. Without soft wrap, `crop=True` routes segments through `split_and_crop_lines`, which regenerates newlines unstyled, hiding the bug.\n\n**Fix** (matches upstream rich PR #3938, which fixed this exact issue \u2014 this repo sits at the commit right before it):\n\n- `rich/segment.py`: added `Segment.split_lines_terminator`, which splits segments into per-line segment lists plus a flag for whether a newline terminated the line, discarding the newline segments themselves.\n- `rich/console.py:1725`: in the styled branch of `print`, each line's segments are styled individually and an unstyled `Segment.line()` is appended after each newline instead of styling the original newline segments.\n- Added regression tests `test_soft_wrap_styled` (tests/test_text.py) and two `split_lines_terminator` tests (tests/test_segment.py), plus CHANGELOG entries. Existing tests untouched.\n\nVerified with your repro: output is now `\\e[34;47msoft wrap is on\\e[0m\\n` followed by plain unstyled text.",
+ "gpu_w_avg": 357.2,
+ "gpu_w_max": 417.68,
+ "gpu_wh": 20.31,
+ "checks": {
+  "hidden_tests": true,
+  "hidden_out": "1 passed in 0.03s",
+  "suite": true,
+  "suite_out": "7 failed, 930 passed, 24 skipped, 1 warning in 3.55s \u00b7 new failures/errors: [] \u00b7 passed 930 vs base 927",
+  "pass": true
+ }
+}

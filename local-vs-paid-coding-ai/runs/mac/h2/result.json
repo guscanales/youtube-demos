@@ -1,0 +1,22 @@
+{
+ "config": "mac",
+ "task": "h2",
+ "model": "Qwen4-35B-A3B-oQ4e-mtp (524288 ctx)",
+ "seconds": 1500.0,
+ "timed_out": true,
+ "turns": null,
+ "cost_usd": null,
+ "usage": null,
+ "answer": "",
+ "checks": {
+  "suite": true,
+  "suite_out": "7 failed, 946 passed, 24 skipped, 1 warning in 3.92s \u00b7 new failures/errors: [] \u00b7 passed 946 vs base 946",
+  "import_ms": [
+   29.0,
+   29.2
+  ],
+  "ratio": 1.01,
+  "faster_20pct": false,
+  "pass": false
+ }
+}

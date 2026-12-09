@@ -1,0 +1,44 @@
+{
+ "config": "mac",
+ "task": "t3",
+ "model": "Qwen4-35B-A3B-oQ4e-mtp (1048576 ctx)",
+ "seconds": 262.4,
+ "timed_out": false,
+ "turns": 16,
+ "cost_usd": 0.928355,
+ "usage": {
+  "input_tokens": 0,
+  "cache_creation_input_tokens": 36232,
+  "cache_read_input_tokens": 519760,
+  "output_tokens": 17681,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "answer": "Done. Created `tests/test_fractional_extra.py` with 71 tests, all passing; full suite is 802 passed / 132 skipped (skips are pre-existing, none from this file). `git status` confirms only the new test file was added \u2014 `src/` untouched.\n\nCoverage, in six parametrized tests plus one standalone, matching the repo's existing pytest style (CSV parametrize names, `float | str` annotations for mypy-strict):\n\n- **Normal values** \u2014 proper fractions (`0.5` \u2192 `1/2`), repeating-decimal approximation within `limit_denominator(1000)` (`0.6667` \u2192 `2/3`), mixed fractions (`4.125` \u2192 `4 1/8`, `10.01` \u2192 `10 1/100`), and non-float numeric types `float()` accepts: `Fraction`, `Decimal`, `bytes`, plus numeric strings with whitespace and exponents (`\"  3.5  \"`, `\"1e3\"`).\n- **Whole numbers** \u2014 ints, integer-valued floats, negative zero (`-0.0` and `\"-0.0\"` \u2192 `\"0\"`), bools (`True` \u2192 `\"1\"`), and a large int (`10**20`).\n- **Negatives** \u2014 documents the sign-absorbing mixed-fraction formatting: `-1.3` \u2192 `\"-1 3/10\"`, `-0.5` \u2192 `\"-1/2\"`, `-10.75` \u2192 `\"-10 3/4\"`.\n- **Round-up cases** \u2014 fractional parts that reduce to `1/1` and fold into the integer part (`2.9999999` \u2192 `\"3\"`, `-0.9999999` \u2192 `\"-1\"`), plus near-boundary values that stay fractions (`0.4999`/`0.5001` \u2192 `\"1/2\"`).\n- **Tiny fractions** \u2014 `1e-10` collapses to `\"0\"` via `limit_denominator`.\n- **Non-numeric** \u2014 fall-through to `str(value)`: `\"ten\"`, `None`, `[]`, `{}`, `\"\"`, `\"12abc\"`, and a custom object with `__str__`.\n- **Non-finite** \u2014 `inf`/`-inf`/`nan` as floats and as strings (`\"Infinity\"`, `\"  inf \"`, `\"NaN\"`).\n\nEvery expected value was verified against the actual implementation before writing the assertions (via a scratch script computing `fractional()` outputs), so the tests pin current behavior rather than guesses.",
+ "checks": {
+  "file": true,
+  "passes_on_original": true,
+  "orig_out": "\u001b[32m\u001b[32m\u001b[1m71 passed\u001b[0m\u001b[32m in 0.02s\u001b[0m\u001b[0m",
+  "mutants_caught": {
+   "m1_no_abs": true,
+   "m2_no_fold": true,
+   "m3_coarse": true
+  },
+  "src_untouched": true,
+  "pass": true
+ }
+}

@@ -1,0 +1,20 @@
+# checkouts made by setup.sh
+humanize/
+rich-full/
+rich-h1/
+rich-h2/
+longctx/rich/
+live-t1/
+# per-run working copies and full transcripts (results stay in result.json)
+runs/*/*/repo/
+runs/*/*/claude.json
+runs/.validate-*/
+runs/.base-*/
+runs/.fail-*/
+runs/*.log
+# local endpoints and keys
+local.env
+.venv/
+__pycache__/
+.DS_Store
+longctx/*/

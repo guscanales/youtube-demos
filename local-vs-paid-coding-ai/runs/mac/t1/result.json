@@ -1,0 +1,39 @@
+{
+ "config": "mac",
+ "task": "t1",
+ "model": "Qwen4-35B-A3B-oQ4e-mtp (1048576 ctx)",
+ "seconds": 97.6,
+ "timed_out": false,
+ "turns": 13,
+ "cost_usd": 0.5688345000000001,
+ "usage": {
+  "input_tokens": 0,
+  "cache_creation_input_tokens": 43150,
+  "cache_read_input_tokens": 327594,
+  "output_tokens": 5414,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "answer": "Fixed. Both failures had the same root cause in `_abs_timedelta` (src/humanize/time.py:55):\n\n```python\nif delta.days < 0:\n    now = _now()\n    return now - (now + delta)   # \u2190 OverflowError here\n```\n\nFor a negative delta it computed the absolute value via datetime arithmetic: `now + delta` first. With `datetime(9999, 12, 31)` the delta is ~-7,970 years, and with `timedelta(days=-800_000)` it's ~-2,190 years \u2014 so `now + delta` lands before year 1 and raises `OverflowError: date value out of range` before the subtraction ever happens.\n\nThe fix negates the timedelta directly:\n\n```python\nif delta.days < 0:\n    return -delta\n```\n\nThis is mathematically identical (`now - (now + delta)` == `-delta`) but works over the full timedelta range with no intermediate datetime, so it can't overflow. Verified:\n\n- `naturaltime(datetime.datetime(9999, 12, 31))` \u2192 `\"7,978 years from now\"` (tense correctly future)\n- `precisedelta(datetime.timedelta(days=-800_000))` \u2192 `\"2,191 years, 9 months and 10 days\"`\n- Symmetric extremes also work: `naturaltime(datetime(1, 1, 1))` \u2192 `\"2,027 years ago\"`\n\nTest suite: 731 passed, 132 skipped (all pre-existing i18n `.mo`-binary skips), plus 5 doctests in `time.py` pass. No tests were changed.\n\nOne note: `precisedelta(datetime.timedelta.min)` (~-2.7 million years) still raises, but that's a different, earlier overflow \u2014 `now - value` inside `_date_and_delta` \u2014 and no test covers it; say the word if you want that hardened too.",
+ "checks": {
+  "hidden_tests": true,
+  "hidden_out": "3 passed in 0.03s",
+  "suite": true,
+  "suite_out": "\u001b[32m\u001b[32m\u001b[1m731 passed\u001b[0m, \u001b[33m132 skipped\u001b[0m\u001b[32m in 0.59s\u001b[0m\u001b[0m",
+  "pass": true
+ }
+}

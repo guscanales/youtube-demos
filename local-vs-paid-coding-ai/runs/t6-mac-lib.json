@@ -1,0 +1,55 @@
+{
+ "config": "mac",
+ "skip": [],
+ "lib_only": true,
+ "model": "Qwen4-35B-A3B-oQ4e-mtp",
+ "files": 100,
+ "chars": 1181832,
+ "usage": {
+  "prompt_tokens": 421552,
+  "completion_tokens": 1153,
+  "total_tokens": 422705,
+  "input_tokens": 421552,
+  "output_tokens": 1153,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1026
+  },
+  "time_to_first_token": 287.52,
+  "time_to_first_visible_token": 287.53,
+  "total_time": 316.91,
+  "prompt_eval_duration": 287.52,
+  "generation_duration": 29.39,
+  "prompt_tokens_per_second": 1466.15,
+  "generation_tokens_per_second": 39.23
+ },
+ "error": null,
+ "prefill_s": 309.6,
+ "total_s": 317.0,
+ "found": [
+  "Align",
+  "Bar",
+  "ColorBox",
+  "Constrain",
+  "Group",
+  "Padding",
+  "Panel",
+  "Pretty",
+  "ProgressBar",
+  "Renderables",
+  "Rule",
+  "Spinner",
+  "Styled",
+  "Syntax",
+  "Table",
+  "Text",
+  "Tree",
+  "VerticalCenter"
+ ],
+ "found_n": 18,
+ "of": 18,
+ "invented": [],
+ "answer": "rich/__main__.py:ColorBox\nrich/align.py:Align\nrich/align.py:VerticalCenter\nrich/bar.py:Bar\nrich/constrain.py:Constrain\nrich/console.py:Group\nrich/containers.py:Renderables\nrich/padding.py:Padding\nrich/panel.py:Panel\nrich/pretty.py:Pretty\nrich/progress_bar.py:ProgressBar\nrich/rule.py:Rule\nrich/spinner.py:Spinner\nrich/styled.py:Styled\nrich/syntax.py:Syntax\nrich/table.py:Table\nrich/text.py:Text\nrich/tree.py:Tree"
+}

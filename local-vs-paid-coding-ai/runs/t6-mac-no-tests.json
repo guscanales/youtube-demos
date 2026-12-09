@@ -1,0 +1,18 @@
+{
+ "config": "mac",
+ "skip": [
+  "tests"
+ ],
+ "model": "Qwen4-35B-A3B-oQ4e-mtp",
+ "files": 253,
+ "chars": 1864354,
+ "usage": {},
+ "error": null,
+ "prefill_s": null,
+ "total_s": 233.2,
+ "found": [],
+ "found_n": 0,
+ "of": 18,
+ "invented": [],
+ "answer": ""
+}

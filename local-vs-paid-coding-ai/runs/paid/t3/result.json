@@ -1,0 +1,56 @@
+{
+ "config": "paid",
+ "task": "t3",
+ "model": "subscription default",
+ "seconds": 48.2,
+ "timed_out": false,
+ "turns": 9,
+ "cost_usd": 0.5909139999999999,
+ "usage": {
+  "input_tokens": 14,
+  "cache_creation_input_tokens": 53071,
+  "cache_read_input_tokens": 359450,
+  "output_tokens": 4720,
+  "output_tokens_details": {
+   "thinking_tokens": 344
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 53071,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 651,
+    "cache_read_input_tokens": 61638,
+    "cache_creation_input_tokens": 2444,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 2444
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "answer": "I added `tests/test_fractional_extra.py`, and the full suite passes against the current code: 825 passed, 132 skipped. Nothing under `src/` changed; the new file is the only change in the working tree.\n\nThe tests cover:\n\n- **Normal values:** simple fractions like `0.3` \u2192 `3/10` and `1/7` \u2192 `1/7`, and mixed fractions like `2.75` \u2192 `2 3/4`. Numeric strings, `Decimal` and `Fraction` inputs are included too.\n- **Whole numbers:** ints, floats like `5.0`, strings like `\"7.000\"`, `Decimal(\"12.00\")`, the booleans, `-0.0` and `1e20`.\n- **Negatives:** `-0.3` \u2192 `-3/10` and `-1.3` \u2192 `-1 3/10`. Extra checks confirm a negative mixed fraction has only one minus sign, and that `fractional(-x)` equals `\"-\" + fractional(x)`.\n- **Rounding:**\n  - Values that round up become the next whole number: `2.9999999` \u2192 `3`, `-2.9999999` \u2192 `-3`, never `2 1/1` or `0/1`.\n  - Values that round down drop the fraction: `1.0001` \u2192 `1`.\n  - The denominator is capped at 1000: `0.0015` \u2192 `1/667`.\n- **Non-numeric input:** `None`, words, the empty string, `\"1/2\"`, lists, dicts and classes all come back as `str(value)`.\n- **Infinity and NaN:** float, string and `Decimal` forms give `+Inf`, `-Inf` and `NaN`.\n\nI checked every expected value against the real output before writing the test. One quirk I left out: very large ints lose precision because the function converts to float first, so `10**30` comes back as `1000000000000000019884624838656`. That's arguably a bug, so I didn't lock it in with a test.",
+ "checks": {
+  "file": true,
+  "passes_on_original": true,
+  "orig_out": "\u001b[32m\u001b[32m\u001b[1m94 passed\u001b[0m\u001b[32m in 0.03s\u001b[0m\u001b[0m",
+  "mutants_caught": {
+   "m1_no_abs": true,
+   "m2_no_fold": true,
+   "m3_coarse": true
+  },
+  "src_untouched": true,
+  "pass": true
+ }
+}

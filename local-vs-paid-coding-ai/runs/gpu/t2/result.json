@@ -1,0 +1,46 @@
+{
+ "config": "gpu",
+ "task": "t2",
+ "model": "qwen4-35b-a3b (524288 ctx)",
+ "seconds": 102.7,
+ "timed_out": false,
+ "turns": 7,
+ "cost_usd": 0.4810655,
+ "usage": {
+  "input_tokens": 41875,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 193881,
+  "output_tokens": 6990,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "answer": "All 731 tests pass (132 skipped, same as baseline). The refactor is done.\n\n`naturaldelta` in `src/humanize/time.py` is now a short orchestrator that validates, converts, splits into years/days/months, and dispatches to five private helpers placed just above it:\n\n- `_validate_minimum_unit` \u2014 the `Unit[minimum_unit.upper()]` lookup with the `ValueError` check\n- `_timedelta_from_value` \u2014 timedelta/number conversion, including the non-finite-float and `OverflowError` handling (returned unchanged as a string, or re-raised per the original comments)\n- `_format_subday` \u2014 the sub-minute/hour/second formatting for `years == 0 and days < 1`\n- `_format_subyear_days` \u2014 the days/months branch for `years == 0`\n- `_format_one_year` \u2014 the \"1 year, N days/months\" branch; the original's `years += 1` (always 1 \u2192 2) is inlined as the literal `2`\n- `_format_multiyear` \u2014 the final rounded-years case with `intcomma`\n\nNo test files touched, no behavior changes: same branch conditions, same rounding, same exception paths, and the `if/elif/elif + fallthrough` structure maps one-to-one onto the sequential `return`s in the orchestrator.",
+ "gpu_w_avg": 372.3,
+ "gpu_w_max": 416.81,
+ "gpu_wh": 10.62,
+ "checks": {
+  "suite": true,
+  "suite_out": "\u001b[32m\u001b[32m\u001b[1m731 passed\u001b[0m, \u001b[33m132 skipped\u001b[0m\u001b[32m in 0.59s\u001b[0m\u001b[0m",
+  "tests_untouched": true,
+  "body_lines": [
+   121,
+   21
+  ],
+  "shorter_30pct": true,
+  "pass": true
+ }
+}

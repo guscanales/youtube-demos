@@ -1,0 +1,15 @@
+{
+ "config": "gpu",
+ "model": "qwen4-35b-a3b",
+ "files": 320,
+ "chars": 2307398,
+ "usage": {},
+ "error": "HTTPError: b'{\"error\":{\"code\":400,\"message\":\"request (794891 tokens) exceeds the available context size (524288 tokens), try increasing it\",\"type\":\"exceed_context_size_error\",\"n_prompt_tokens\":794891,\"n_ctx\":524288}}'",
+ "prefill_s": null,
+ "total_s": 0.9,
+ "found": [],
+ "found_n": 0,
+ "of": 18,
+ "invented": [],
+ "answer": ""
+}

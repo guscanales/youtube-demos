@@ -1,0 +1,13 @@
+{"target": 256000, "prompt_tokens": 217896, "pass": true, "seconds": 105.3, "peak_gb": null, "error": null, "answer": "R6D1BEW8", "time": "2026-12-07 21:33:59"}
+{"target": 320000, "prompt_tokens": 305383, "pass": true, "seconds": 115.2, "peak_gb": 30.51, "error": null, "answer": "DHLPEULW", "time": "2026-12-07 21:35:44"}
+{"target": 384000, "prompt_tokens": null, "pass": false, "seconds": 238.1, "peak_gb": 34.2, "error": "KeyError: b\"'choices'\"", "answer": "", "time": "2026-12-07 21:37:40"}
+{"note": "re-sweep after reboot 2026-12-07 21:44, iogpu.wired_limit_mb back to default (Metal cap 37.4 GB)"}
+{"target": 256000, "prompt_tokens": 217895, "pass": true, "seconds": 65.3, "peak_gb": null, "error": null, "answer": "332ZENRK", "time": "2026-12-07 21:47:04"}
+{"target": 288000, "prompt_tokens": 261786, "pass": true, "seconds": 79.8, "peak_gb": null, "error": null, "answer": "KZ2QF80O", "time": "2026-12-07 21:48:09"}
+{"target": 320000, "prompt_tokens": 305385, "pass": true, "seconds": 96.4, "peak_gb": null, "error": null, "answer": "E4JENHS9", "time": "2026-12-07 21:49:29"}
+{"target": 352000, "prompt_tokens": 360440, "pass": true, "seconds": 135.0, "peak_gb": 30.92, "error": null, "answer": "4XACR90H", "time": "2026-12-07 21:51:05"}
+{"note": "sweep with MTP off so TurboQuant 4-bit KV is active, chunked prefill on, guard balanced, default Metal cap"}
+{"target": 420000, "prompt_tokens": 456194, "pass": true, "seconds": 196.0, "peak_gb": 35.0, "error": null, "answer": "DORTJ9JV", "time": "2026-12-07 21:58:44"}
+{"target": 470000, "prompt_tokens": 491790, "pass": true, "seconds": 226.9, "peak_gb": 35.1, "error": null, "answer": "K3XJFT5J", "time": "2026-12-07 22:02:00"}
+{"target": 520000, "prompt_tokens": 526628, "pass": true, "seconds": 290.4, "peak_gb": 35.2, "error": null, "answer": "I1G98XCF", "time": "2026-12-07 22:05:47"}
+{"target": 620000, "prompt_tokens": null, "pass": false, "seconds": 5582.8, "peak_gb": 35.1, "error": "KeyError: b\"'choices'\"", "answer": "", "time": "2026-12-07 22:10:57"}

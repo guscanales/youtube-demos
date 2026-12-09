@@ -1,0 +1,51 @@
+{
+ "config": "paid",
+ "task": "h1",
+ "model": "subscription default",
+ "seconds": 57.9,
+ "timed_out": false,
+ "turns": 9,
+ "cost_usd": 0.5813446,
+ "usage": {
+  "input_tokens": 16,
+  "cache_creation_input_tokens": 51767,
+  "cache_read_input_tokens": 426123,
+  "output_tokens": 4096,
+  "output_tokens_details": {
+   "thinking_tokens": 851
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 51767,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 581,
+    "cache_read_input_tokens": 62432,
+    "cache_creation_input_tokens": 341,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 341
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "answer": "I fixed it: the background color no longer carries onto the next line.\n\n**Cause:** in `Console.print`, a `style=` argument gets applied to every segment of the output, including the trailing `\"\\n\"`. When `soft_wrap=False`, the output then goes through `Segment.split_and_crop_lines`, which puts back plain, unstyled newlines. When `soft_wrap=True` there's no cropping, so the segments went into the buffer unchanged and the newline kept the style. The output was `\\x1b[34;47mtext\\x1b[0m\\x1b[34;47m\\n\\x1b[0m`, which turns the color back on before the line break, and the terminal carries it onto the next line.\n\n**Fix:** in the no\u2011crop branch of `rich/console.py` (the end of `Console.print`), any styled segment that contains `\"\\n\"` is now split so the newlines are emitted unstyled. Text and control segments are left as they were. The repro now gives `\\x1b[34;47msoft wrap is on\\x1b[0m\\nnext\\n`. Styled text with newlines in the middle (`\"a\\nb\"`) and `Text` objects with their own style come out correctly too.\n\n**Tests:** I didn't modify any existing tests. I added one new test at the end of `tests/test_console.py`, `test_soft_wrap_style_reset_before_newline`. It fails without the fix and passes with it.\n\nThe full suite gives 927 passed, 24 skipped and 7 failed. The 7 failures (`test_card_render` and six in `test_syntax.py`) fail in exactly the same way without my change, so the fix didn't cause them. They look related to the installed Pygments version.\n\nNothing is committed.",
+ "checks": {
+  "hidden_tests": true,
+  "hidden_out": "1 passed in 0.03s",
+  "suite": true,
+  "suite_out": "7 failed, 928 passed, 24 skipped, 1 warning in 3.49s \u00b7 new failures/errors: [] \u00b7 passed 928 vs base 927",
+  "pass": true
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "config": "gpu",
+ "task": "t4",
+ "model": "qwen4-35b-a3b (524288 ctx)",
+ "seconds": 59.6,
+ "timed_out": false,
+ "turns": 9,
+ "cost_usd": 0.35521250000000004,
+ "usage": {
+  "input_tokens": 31175,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 210225,
+  "output_tokens": 3769,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "answer": "It really uses **days**. Since you suppressed the same unit you named as the minimum, the minimum gets promoted upward.\n\nThe resolution happens in `precisedelta` (src/humanize/time.py:555-565) via two helpers:\n\n- `_suitable_minimum_unit` (src/humanize/time.py:434) \u2014 takes the requested `minimum_unit` and the suppress set. If the minimum unit is itself suppressed, it walks the `Unit` enum in ascending order (HOURS=4, DAYS=5, \u2026) and returns the first unit greater than it that isn't suppressed. HOURS is suppressed, so it returns DAYS. (If everything larger were also suppressed it raises `ValueError`.) The original `minimum_unit` is then discarded \u2014 there's even a `del minimum_unit` at src/humanize/time.py:561.\n- `_suppress_lower_units` (src/humanize/time.py:463) \u2014 expands the suppress set to every unit below the resolved minimum. With minimum DAYS, everything under days (microseconds, milliseconds, seconds, minutes, hours) gets added, so those never appear.\n\nTwo more helpers drive the actual math:\n\n- `_quotient_and_remainder` (src/humanize/time.py:389) \u2014 for each unit, one of three cases: if `unit == minimum_unit`, it rounds the quotient and returns remainder 0 (a smaller remainder can't be represented); if the unit is suppressed, it returns quotient 0 and passes the whole value down; otherwise normal `divmod`.\n- `_rounding_by_fmt` (src/humanize/time.py:686) \u2014 applies the printf-style `format` string to the quotient of the minimum unit.\n\nSo for `timedelta(hours=36)`: the days branch hits `unit == minimum_unit`, giving 1.5 rounded by the default `format=\"%0.2f\"` \u2192 `'1.50 days'` (verified by running it). Without the suppress, the same delta gives `'1 day and 12 hours'`. The behavior is deliberate: a minimum unit of hours while suppressing hours is contradictory, so the code moves the floor to the next usable unit instead of failing.",
+ "gpu_w_avg": 372.4,
+ "gpu_w_max": 418.06,
+ "gpu_wh": 6.17,
+ "checks": {
+  "files_untouched": true,
+  "pass": true,
+  "hand_score": "3/3"
+ }
+}
