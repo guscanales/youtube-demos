@@ -1,0 +1,7 @@
+{
+  "hooks": {
+    "Stop": [
+      { "hooks": [ { "type": "command", "command": "npm test --silent >/dev/null 2>&1 || { echo 'Tests are failing. Fix them before you finish.' >&2; exit 2; }" } ] }
+    ]
+  }
+}

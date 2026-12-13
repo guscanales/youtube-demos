@@ -9,6 +9,7 @@ Self-contained demos from the Tech With Gus YouTube channel.
 | [local-vs-paid-coding-ai](local-vs-paid-coding-ai/) | 06 | Free local model vs paid Claude, same tool: 7 coding tasks with hidden checks and a 421K-token long-context test. |
 | [pqc-compliance](pqc-compliance/) | 13 | Compare classical and post-quantum TLS key exchange and token signatures. |
 | [trust-your-code](trust-your-code/) | 14 | Test a security pipeline against seven deliberately planted defects. |
+| [short-claude-md](short-claude-md/) | Tip | A bloated 250-line CLAUDE.md vs a 12-line one, plus a path-scoped rule and a Stop hook. /context all: 3.6k → 165 tokens. |
 
 ## How this repo works
 
